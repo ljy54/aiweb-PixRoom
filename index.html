@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="description" content="逛逛 PixRoom 的像素小屋、花园和海边，看看小鲸的人形与鲸形。" />
+    <title>PixRoom · 像素小屋</title>
+    <link rel="icon" href="assets/logo.png" />
+    <link rel="stylesheet" href="showcase.css" />
+    <script src="showcase.js" defer></script>
+  </head>
+  <body>
+    <header class="header">
+      <div class="site-width header-inner">
+        <a class="brand" href="#top"><img src="assets/logo.png" width="32" height="32" alt="" /> PixRoom</a>
+        <nav aria-label="展示页导航">
+          <a href="#world">逛小屋</a>
+          <a href="#interface">界面</a>
+          <a href="https://github.com/ljy54/aiweb-PixRoom">GitHub ↗</a>
+        </nav>
+      </div>
+    </header>
+
+    <main id="top" class="site-width">
+      <section class="hero" id="world" aria-labelledby="title">
+        <div class="intro">
+          <p class="kicker">PIXROOM / 像素小屋</p>
+          <h1 id="title"><span>给小鲸一间</span><br /><span class="title-accent">像素小屋</span></h1>
+          <p class="lede">摆一盏夜灯，留一个位置给小鲸。她会记得你说过的话，也会自己去花园和海边走走。</p>
+          <p class="try-note">试试切换场景、天气和小鲸的形态。</p>
+          <a class="action" href="#interface">看项目界面 <span aria-hidden="true">↓</span></a>
+        </div>
+
+        <figure class="viewer" aria-label="像素场景互动预览">
+          <div class="viewer-heading"><span>PIXROOM / WORLD</span><span class="world-label" id="world-label">小屋 · 夜晚</span></div>
+          <div class="scene" id="scene">
+            <img id="scene-image" class="scene-image" src="assets/scenes/home/static-night.png" width="384" height="256" alt="小屋的夜景" fetchpriority="high" />
+            <div class="scene-rain" aria-hidden="true"></div>
+            <div id="pet" class="pet" data-form="humanoid" role="img" aria-label="人形小鲸"></div>
+          </div>
+          <figcaption class="viewer-caption" id="scene-note" aria-live="polite">木地板、夜灯和一扇能看见月亮的窗。</figcaption>
+          <form class="viewer-controls" id="viewer-controls" aria-label="场景选择" hidden>
+            <fieldset>
+              <legend>去哪里</legend>
+              <label><input type="radio" name="world" value="home" checked /><span>小屋</span></label>
+              <label><input type="radio" name="world" value="garden" /><span>花园</span></label>
+              <label><input type="radio" name="world" value="beach" /><span>海边</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>天气与时段</legend>
+              <label><input type="radio" name="phase" value="day" /><span>白天</span></label>
+              <label><input type="radio" name="phase" value="dusk" /><span>黄昏</span></label>
+              <label><input type="radio" name="phase" value="night" checked /><span>夜晚</span></label>
+              <label><input type="radio" name="phase" value="rain" /><span>下雨</span></label>
+            </fieldset>
+            <fieldset>
+              <legend>小鲸</legend>
+              <label><input type="radio" name="form" value="humanoid" checked /><span>人形</span></label>
+              <label><input type="radio" name="form" value="whale" /><span>鲸形</span></label>
+            </fieldset>
+          </form>
+        </figure>
+      </section>
+
+      <section class="screens" id="interface" aria-labelledby="interface-title">
+        <div class="section-heading">
+          <h2 id="interface-title">当前版本界面</h2>
+          <p>从布置房间、与小鲸相处，到在工坊绘制家具并分享到社区。</p>
+        </div>
+        <div class="gallery">
+          <figure>
+            <a href="assets/screens/pixroom-home.png"><img src="assets/screens/pixroom-home.png" width="1440" height="900" alt="PixRoom 首页，人形小鲸站在夜晚的小屋里" loading="lazy" decoding="async" /></a>
+            <figcaption>首页 · 夜晚的小屋</figcaption>
+          </figure>
+          <figure>
+            <a href="assets/screens/pixroom-demo.png"><img src="assets/screens/pixroom-demo.png" alt="PixRoom 实时演示中的鲸形小鲸和聊天界面" loading="lazy" decoding="async" /></a>
+            <figcaption>对话 · 鲸形小鲸</figcaption>
+          </figure>
+        </div>
+      </section>
+
+      <section class="get-started" aria-labelledby="start-title">
+        <div><h2 id="start-title">把小屋带回本地</h2><p>运行 Vue、Spring Boot 和 MySQL 版本，体验房间存档、宠物记忆和社区。</p></div>
+        <a class="action" href="https://github.com/ljy54/aiweb-PixRoom#本地启动">本地启动说明 ↗</a>
+      </section>
+    </main>
+    <footer class="site-width footer">
+      <span>PixRoom · 像素小屋</span>
+      <a href="https://github.com/ljy54/aiweb-PixRoom/blob/main/docs/third-party-notices.md">素材与许可</a>
+    </footer>
+  </body>
+</html>
