@@ -1,0 +1,6 @@
+# Opt-in isolated acceptance profile. No model requests or background scheduling.
+app:
+  life:
+    scheduler-enabled: false
+ai:
+  enabled: false

@@ -1,0 +1,49 @@
+# 构建产物
+frontend/node_modules/
+frontend/dist/
+backend/target/
+dist/
+target/
+
+# 本机配置与密钥
+backend/config/application-local.yml
+backend/src/main/resources/application-local.yml
+frontend/.env.local
+.env
+*.local
+
+# 上传与运行时数据
+data/
+uploads/
+logs/
+*.log
+
+# 工具与临时文件
+scripts/.tools/
+__pycache__/
+*.pyc
+.tools/
+*.tmp
+*.bak
+~$*
+
+# IDE / 系统
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+
+# 测试产物
+playwright-report/
+test-results/
+coverage/
+frontend/screenshots/
+frontend/playwright-report/
+frontend/test-results/
+frontend/vite.log
+backend-run.log
+/screenshots/
+.backup
+frontend/.test-tmp/
+
+/.test-tmp/

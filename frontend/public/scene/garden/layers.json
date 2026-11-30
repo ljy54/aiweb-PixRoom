@@ -1,0 +1,1333 @@
+{
+  "version": 2,
+  "scene": "GARDEN",
+  "style": "A+C",
+  "styleName": "暖木花园 · 苔绿晨光 + 夜灯",
+  "generatedBy": "frontend/scripts/assets/garden_scene/generate.py",
+  "unit": "vpx",
+  "seeds": {
+    "sky": 2026110601,
+    "treeline": 2026110602,
+    "fence": 2026110603,
+    "ground": 2026110604,
+    "pond": 2026110605,
+    "beds": 2026110606,
+    "tree": 2026110607,
+    "props": 2026110608,
+    "lights": 2026110609,
+    "effects": 2026110610
+  },
+  "size": {
+    "width": 384,
+    "height": 256
+  },
+  "grid": {
+    "cols": 24,
+    "rows": 16,
+    "cellVpx": 16,
+    "note": "24×16 格 × 16 vpx；可走区/热点/门户以服务端 WorldLayouts 为准"
+  },
+  "camera": {
+    "viewport": {
+      "width": 320,
+      "height": 224
+    },
+    "default": {
+      "x": 32,
+      "y": 16
+    },
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 64,
+      "maxY": 32
+    },
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "defaultScale": 3,
+    "snap": "integer"
+  },
+  "effectsMask": "screen",
+  "phases": {
+    "bands": [
+      {
+        "phase": "DAWN",
+        "fromHour": 5.0,
+        "toHour": 7.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DAY",
+        "fromHour": 7.0,
+        "toHour": 17.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DUSK",
+        "fromHour": 17.0,
+        "toHour": 20.0,
+        "mode": "dusk"
+      },
+      {
+        "phase": "NIGHT",
+        "fromHour": 20.0,
+        "toHour": 5.0,
+        "mode": "night"
+      }
+    ],
+    "modes": [
+      "day",
+      "dusk",
+      "night",
+      "rain"
+    ],
+    "note": "连续插值由 EnvironmentRuntime 做；mode 是四时视觉基线档（雨雪走 rain 档）"
+  },
+  "preview": {
+    "weatherPreview": "fireflies",
+    "timeMs": 1200,
+    "dir": "docs/assets/2026-11-06-m2-final",
+    "scale": 4,
+    "files": [
+      "garden-day.png",
+      "garden-dusk.png",
+      "garden-night.png",
+      "garden-rain.png"
+    ],
+    "note": "预览 = layers.json 合成 + 灯光 + 天气近似粒子；游戏内粒子由 sceneFx 渲染"
+  },
+  "layerOrder": [
+    {
+      "name": "SKY_GRADIENT",
+      "z": -10,
+      "note": "户外无天空图；整屏环境色由 lighting.ambient 罩色，顶层天空图（sky 层）只在顶部露头"
+    },
+    {
+      "name": "PARALLAX_FAR",
+      "z": -5,
+      "note": "远景树冠带，随相机 0.35 倍位移"
+    },
+    {
+      "name": "PARALLAX_NEAR",
+      "z": 5,
+      "note": "顶部木栅栏，随相机 0.7 倍位移（仅横向）"
+    },
+    {
+      "name": "WATER",
+      "z": 18,
+      "note": "池塘水体帧动画（地面层挖空透出）"
+    },
+    {
+      "name": "FLOOR",
+      "z": 20,
+      "note": "草地 + 土路；池塘处 alpha=0"
+    },
+    {
+      "name": "WATER_GLINT",
+      "z": 22,
+      "note": "池面反光（WAVE 上下轻摆）"
+    },
+    {
+      "name": "STATIC_FURNITURE",
+      "z": 50,
+      "note": "花圃/长椅/灌木/门户；同层按 z 排序"
+    },
+    {
+      "name": "DYNAMIC_FURNITURE",
+      "z": 70,
+      "note": "大树/秋千/灯笼/串灯等可动件"
+    },
+    {
+      "name": "ACTOR",
+      "z": 80,
+      "note": "宠物（由渲染器绘制，本文件只占位）"
+    },
+    {
+      "name": "EFFECTS",
+      "z": 85,
+      "note": "云影 DRIFT + 蝴蝶 BIRD；天气粒子另由粒子层负责"
+    },
+    {
+      "name": "FOREGROUND",
+      "z": 90,
+      "note": "底部草叶/灌木前景遮挡"
+    },
+    {
+      "name": "LIGHTING",
+      "z": 100,
+      "note": "非图片层：环境色 + 加色灯光，见 lighting"
+    },
+    {
+      "name": "DOM_OVERLAY",
+      "z": 110,
+      "note": "Vue 覆盖层：HUD/热点/气泡"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "layer": "SKY_GRADIENT",
+      "z": -10,
+      "src": "sky-day.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 120,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "顶部天空图（四时按 sky.resolve 选图）；树冠带以上露出，其余被远景/地面覆盖"
+    },
+    {
+      "id": "far-treeline",
+      "layer": "PARALLAX_FAR",
+      "z": -5,
+      "src": "far-treeline.png",
+      "x": -48,
+      "y": -32,
+      "width": 480,
+      "height": 120,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "PARALLAX",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "左右各扩 48px、上方扩 32px，视差位移时不露空"
+      },
+      "description": "远景树冠带（空气透视 + 树篱），相机横移时轻微反向"
+    },
+    {
+      "id": "fence",
+      "layer": "PARALLAX_NEAR",
+      "z": 5,
+      "src": "fence.png",
+      "x": -24,
+      "y": 50,
+      "width": 432,
+      "height": 38,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "PARALLAX",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "只做横向视差，避免栅栏与草地接缝错位"
+      },
+      "description": "顶部木栅栏（场景上边界），左右各扩 24px"
+    },
+    {
+      "id": "pond-water",
+      "layer": "WATER",
+      "z": 18,
+      "src": "water-pond-1.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "WATER",
+        "frames": 3,
+        "periodMs": 1400,
+        "assetPattern": "water-pond-{n}.png",
+        "note": "涟漪/高光逐帧错位；睡莲固定"
+      },
+      "description": "池塘水面 3 帧（洞口只在池内，池外透明）"
+    },
+    {
+      "id": "ground",
+      "layer": "FLOOR",
+      "z": 20,
+      "src": "ground.png",
+      "x": 0,
+      "y": 86,
+      "width": 384,
+      "height": 170,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "草地 + 蜿蜒土路 + 路口碎石；池塘处 alpha=0 让 WATER 透出"
+    },
+    {
+      "id": "shadow-tree",
+      "layer": "FLOOR",
+      "z": 21,
+      "src": "shadow-tree.png",
+      "x": 252,
+      "y": 140,
+      "width": 108,
+      "height": 30,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "大树/秋千落影（静态，压在草地上、道具之下）"
+    },
+    {
+      "id": "pond-glint",
+      "layer": "WATER_GLINT",
+      "z": 22,
+      "src": "pond-glint.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "WAVE",
+        "axis": "y",
+        "amplitudePx": 1,
+        "periodMs": 2800,
+        "phase": 0.2,
+        "regions": {
+          "band-0": {
+            "x": 40,
+            "y": 128,
+            "width": 112,
+            "height": 10
+          },
+          "band-1": {
+            "x": 40,
+            "y": 144,
+            "width": 112,
+            "height": 10
+          },
+          "band-2": {
+            "x": 40,
+            "y": 160,
+            "width": 112,
+            "height": 10
+          }
+        },
+        "note": "池面反光带轻微上下摆；区域仅用于局部幅度（整层 ±1px 也可接受）"
+      },
+      "description": "池塘反光层（水面高光 + 波光）"
+    },
+    {
+      "id": "flowerbed-a",
+      "layer": "STATIC_FURNITURE",
+      "z": 501,
+      "src": "flowerbed-a.png",
+      "x": 140,
+      "y": 72,
+      "width": 120,
+      "height": 30,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "花圃 A（上半畦）：木边花坛 + 珊瑚/金/米白花"
+    },
+    {
+      "id": "flowerbed-b",
+      "layer": "STATIC_FURNITURE",
+      "z": 502,
+      "src": "flowerbed-b.png",
+      "x": 144,
+      "y": 96,
+      "width": 112,
+      "height": 30,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "花圃 B（下半畦）：玫瑰/米白/蓝花"
+    },
+    {
+      "id": "flowerbed-c",
+      "layer": "STATIC_FURNITURE",
+      "z": 503,
+      "src": "flowerbed-c.png",
+      "x": 264,
+      "y": 184,
+      "width": 80,
+      "height": 30,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "右下花畦（x17..21 y12）：蓝/米白/玫瑰"
+    },
+    {
+      "id": "pond-bank",
+      "layer": "STATIC_FURNITURE",
+      "z": 504,
+      "src": "pond-bank.png",
+      "x": 26,
+      "y": 104,
+      "width": 142,
+      "height": 100,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "池岸石头/芦苇/苔藓，压住水岸接缝（可动件之下、地面之上）"
+    },
+    {
+      "id": "bench",
+      "layer": "STATIC_FURNITURE",
+      "z": 505,
+      "src": "bench.png",
+      "x": 212,
+      "y": 142,
+      "width": 60,
+      "height": 38,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "树前长椅（REST 花园长椅热点 16,9 附近）"
+    },
+    {
+      "id": "bush-near",
+      "layer": "STATIC_FURNITURE",
+      "z": 506,
+      "src": "bush-near.png",
+      "x": 100,
+      "y": 200,
+      "width": 40,
+      "height": 28,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "灌木（障碍 7,13）"
+    },
+    {
+      "id": "bush-mid",
+      "layer": "STATIC_FURNITURE",
+      "z": 507,
+      "src": "bush-mid.png",
+      "x": 196,
+      "y": 216,
+      "width": 40,
+      "height": 26,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "灌木（障碍 13,14）"
+    },
+    {
+      "id": "bush-right",
+      "layer": "STATIC_FURNITURE",
+      "z": 508,
+      "src": "bush-right.png",
+      "x": 310,
+      "y": 214,
+      "width": 42,
+      "height": 26,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "灌木 + 小花（障碍 20,14）"
+    },
+    {
+      "id": "tree-small",
+      "layer": "STATIC_FURNITURE",
+      "z": 509,
+      "src": "tree-small.png",
+      "x": 32,
+      "y": 178,
+      "width": 50,
+      "height": 52,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "左下小树（障碍 3,13）"
+    },
+    {
+      "id": "gate-home",
+      "layer": "STATIC_FURNITURE",
+      "z": 510,
+      "src": "gate-home.png",
+      "x": -6,
+      "y": 124,
+      "width": 48,
+      "height": 80,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "左侧木门 → HOME（门户 0,10）；门洞内是暖灯小屋"
+    },
+    {
+      "id": "gate-beach",
+      "layer": "STATIC_FURNITURE",
+      "z": 511,
+      "src": "gate-beach.png",
+      "x": 340,
+      "y": 120,
+      "width": 48,
+      "height": 82,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "右侧栅栏缺口 → BEACH（门户 23,10）；门洞内看到海"
+    },
+    {
+      "id": "tree",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 701,
+      "src": "tree.png",
+      "x": 248,
+      "y": 22,
+      "width": 128,
+      "height": 148,
+      "anchor": "bottom-center",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "SWAY",
+        "axis": "x",
+        "amplitudePx": 1,
+        "periodMs": 4800,
+        "phase": 0.12,
+        "regions": {
+          "canopy": {
+            "x": 0,
+            "y": 0,
+            "width": 128,
+            "height": 104
+          },
+          "trunk": {
+            "x": 46,
+            "y": 104,
+            "width": 36,
+            "height": 44
+          }
+        },
+        "note": "树冠主导摆动；树干区域幅度按 0.3 衰减（渲染器若不支持区域，整层 ±1px 也可）"
+      },
+      "description": "右侧大树（障碍 18..20 × 8..9）；树干+分层树冠；SWAY 树摇"
+    },
+    {
+      "id": "swing",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 702,
+      "src": "swing.png",
+      "x": 258,
+      "y": 94,
+      "width": 60,
+      "height": 68,
+      "anchor": "top-center",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "SWAY",
+        "axis": "x",
+        "amplitudePx": 3,
+        "periodMs": 3000,
+        "phase": 0.35,
+        "regions": {
+          "seat": {
+            "x": 0,
+            "y": 20,
+            "width": 60,
+            "height": 48
+          }
+        },
+        "note": "秋千座在树枝下摆动；M3 再挂交互点"
+      },
+      "description": "大树下的秋千（用户点名装置）；挂枝+绳+木座单独出图"
+    },
+    {
+      "id": "lantern-a",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 703,
+      "src": "lantern-a.png",
+      "x": 20,
+      "y": 156,
+      "width": 22,
+      "height": 52,
+      "anchor": "bottom-center",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "FLOAT",
+        "axis": "y",
+        "amplitudePx": 1,
+        "periodMs": 2600,
+        "phase": 0.0,
+        "note": "灯头轻微呼吸浮动；暖光由 lighting 灯笼 A 加色"
+      },
+      "description": "左侧灯笼（家门口，靠近池塘）"
+    },
+    {
+      "id": "lantern-b",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 704,
+      "src": "lantern-b.png",
+      "x": 176,
+      "y": 148,
+      "width": 22,
+      "height": 52,
+      "anchor": "bottom-center",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "FLOAT",
+        "axis": "y",
+        "amplitudePx": 1,
+        "periodMs": 2900,
+        "phase": 0.4,
+        "note": "与 A 错开相位，避免同步呼吸"
+      },
+      "description": "花圃前灯笼"
+    },
+    {
+      "id": "string-lights",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 705,
+      "src": "string-lights.png",
+      "x": 6,
+      "y": 46,
+      "width": 310,
+      "height": 34,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "opacityByMode": {
+        "day": 0.55,
+        "dusk": 0.85,
+        "night": 1.0,
+        "rain": 1.0
+      },
+      "animation": {
+        "type": "TWINKLE",
+        "periodMs": 2400,
+        "amplitude": 0.22,
+        "phase": 0.0,
+        "note": "灯泡本体乳白，点亮靠 lighting.stringLights 的加色光斑"
+      },
+      "description": "树冠-门柱之间的花园串灯（12 颗，含薄荷冷暖交替）"
+    },
+    {
+      "id": "cloud-shadow",
+      "layer": "EFFECTS",
+      "z": 84,
+      "src": "cloud-shadow.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "DRIFT",
+        "axis": "x",
+        "speedPxPerSec": 6,
+        "spanPx": 460,
+        "note": "云影横移循环；spanPx 处回卷"
+      },
+      "description": "云影（半透明暗斑），晴/多云时缓慢横移"
+    },
+    {
+      "id": "butterflies",
+      "layer": "EFFECTS",
+      "z": 86,
+      "src": "butterfly-1.png",
+      "x": 40,
+      "y": 40,
+      "width": 9,
+      "height": 7,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "BIRD",
+        "bounds": {
+          "x": 44,
+          "y": 46,
+          "width": 300,
+          "height": 104
+        },
+        "periodMs": 24000,
+        "count": 2,
+        "seed": 5,
+        "assetPattern": "butterfly-{n}.png",
+        "note": "白天蝴蝶；路径确定性（core/animations.birdPath），两端出入场"
+      },
+      "description": "花园蝴蝶 ×2（拍翅帧 2 张）"
+    },
+    {
+      "id": "foreground",
+      "layer": "FOREGROUND",
+      "z": 90,
+      "src": "foreground.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "底部草叶 + 下角灌木剪影（只压边缘）"
+    }
+  ],
+  "sky": {
+    "assets": {
+      "day": {
+        "src": "sky-day.png",
+        "phase": [
+          "DAWN",
+          "DAY"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "暖白天空 + 淡云 + 太阳光晕"
+      },
+      "dusk": {
+        "src": "sky-dusk.png",
+        "phase": [
+          "DUSK"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "紫橙晚霞 + 低日 + 暖云带"
+      },
+      "night": {
+        "src": "sky-night.png",
+        "phase": [
+          "NIGHT"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "深蓝夜空 + 月亮 + 星点"
+      },
+      "rain": {
+        "src": "sky-rain.png",
+        "phase": [
+          "DAWN",
+          "DAY",
+          "DUSK",
+          "NIGHT"
+        ],
+        "weather": [
+          "RAIN",
+          "SNOW",
+          "METEOR"
+        ],
+        "description": "阴雨云层 + 雨幕；METEOR 由 EFFECTS 流星粒子叠加"
+      }
+    },
+    "resolve": [
+      {
+        "id": "rain",
+        "when": {
+          "weather": [
+            "RAIN",
+            "SNOW",
+            "METEOR"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY",
+            "DUSK",
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-rain.png",
+        "priority": 100,
+        "note": "雨雪共用阴雨天空；METEOR 优先夜晚星空还是阴雨？户外流星按方向稿只在晴夜，由粒子层决定，天空图先按阴雨兜底"
+      },
+      {
+        "id": "night",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-night.png",
+        "priority": 60
+      },
+      {
+        "id": "dusk",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DUSK"
+          ]
+        },
+        "asset": "sky-dusk.png",
+        "priority": 40
+      },
+      {
+        "id": "day",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY"
+          ]
+        },
+        "asset": "sky-day.png",
+        "priority": 10,
+        "note": "默认兜底；DAWN 复用 day 图由 ambient 暖化"
+      }
+    ],
+    "fallback": "sky-night.png",
+    "byMode": {
+      "day": "sky-day.png",
+      "dusk": "sky-dusk.png",
+      "night": "sky-night.png",
+      "rain": "sky-rain.png"
+    },
+    "note": "sky 层是顶部天空图（四时换图不重建图层）；户外天空由 lighting.ambient 做整屏环境色"
+  },
+  "parallax": {
+    "reference": "camera",
+    "layers": [
+      {
+        "id": "far-treeline",
+        "factorX": 1.0,
+        "factorY": 1.0
+      },
+      {
+        "id": "fence",
+        "factorX": 1.0,
+        "factorY": 1.0
+      }
+    ],
+    "stillFactor": 0,
+    "note": "prefers-reduced-motion 时 stillFactor=0（不位移）"
+  },
+  "water": {
+    "frames": 3,
+    "periodMs": 1400,
+    "glint": {
+      "periodMs": 2600,
+      "amplitude": 0.25,
+      "phase": 0.2
+    },
+    "shore": {
+      "x": 44,
+      "y": 121,
+      "width": 104,
+      "height": 62
+    },
+    "note": "M2 只做视觉水波/反光；鱼/荷叶交互 M3"
+  },
+  "lighting": {
+    "model": "additive",
+    "composite": "ambient 先整屏罩色(over)，灯光用加色(add)叠在 LIGHTING 层",
+    "previewTimeMs": 1200,
+    "ambient": {
+      "day": {
+        "color": "#ffe3b8",
+        "alpha": 0.07,
+        "note": "午后暖光"
+      },
+      "dusk": {
+        "color": "#ff9a66",
+        "alpha": 0.16,
+        "note": "黄昏橙金，压低冷色"
+      },
+      "night": {
+        "color": "#14203a",
+        "alpha": 0.46,
+        "note": "夜蓝罩色，靠灯笼/月光提亮"
+      },
+      "rain": {
+        "color": "#7d97ab",
+        "alpha": 0.24,
+        "note": "雨天冷灰，降低饱和"
+      }
+    },
+    "vignette": {
+      "day": {
+        "color": "#2a211b",
+        "alpha": 0.07
+      },
+      "dusk": {
+        "color": "#2a1c26",
+        "alpha": 0.15
+      },
+      "night": {
+        "color": "#0b1220",
+        "alpha": 0.3
+      },
+      "rain": {
+        "color": "#1d2a33",
+        "alpha": 0.2
+      }
+    },
+    "lights": [
+      {
+        "id": "lantern-a",
+        "kind": "POINT",
+        "x": 30,
+        "y": 174,
+        "radius": 86,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#ffd27a",
+          "rain": "#ffd27a"
+        },
+        "intensity": {
+          "day": 0.05,
+          "dusk": 0.62,
+          "night": 1.0,
+          "rain": 0.8
+        },
+        "flicker": {
+          "type": "breath",
+          "periodMs": 3200,
+          "amplitude": 0.06,
+          "phase": 0.0
+        },
+        "note": "左灯笼（家门口），17:00 后开灯"
+      },
+      {
+        "id": "lantern-b",
+        "kind": "POINT",
+        "x": 186,
+        "y": 166,
+        "radius": 82,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#ffd27a",
+          "rain": "#ffd27a"
+        },
+        "intensity": {
+          "day": 0.04,
+          "dusk": 0.58,
+          "night": 0.95,
+          "rain": 0.76
+        },
+        "flicker": {
+          "type": "breath",
+          "periodMs": 2900,
+          "amplitude": 0.07,
+          "phase": 0.35
+        },
+        "note": "花圃前灯笼，与 A 错开相位"
+      },
+      {
+        "id": "moonbath",
+        "kind": "AREA",
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 120,
+        "radius": 220,
+        "color": {
+          "day": "#9fb4d8",
+          "dusk": "#9fb4d8",
+          "night": "#9fb4d8",
+          "rain": "#9fb4d8"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.03,
+          "night": 0.16,
+          "rain": 0.0
+        },
+        "flicker": null,
+        "note": "夜间顶部月光/环境提亮，避免上半屏死黑"
+      }
+    ],
+    "stringLights": {
+      "asset": "string-lights.png",
+      "layer": "DYNAMIC_FURNITURE",
+      "wireColor": "#2a211b",
+      "curve": "sine",
+      "bulbs": [
+        {
+          "index": 0,
+          "x": 18,
+          "y": 69,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.0
+          }
+        },
+        {
+          "index": 1,
+          "x": 43,
+          "y": 72,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.37
+          }
+        },
+        {
+          "index": 2,
+          "x": 69,
+          "y": 75,
+          "color": "#8fd3c7",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.74
+          }
+        },
+        {
+          "index": 3,
+          "x": 94,
+          "y": 78,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.11
+          }
+        },
+        {
+          "index": 4,
+          "x": 119,
+          "y": 80,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.48
+          }
+        },
+        {
+          "index": 5,
+          "x": 144,
+          "y": 80,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.85
+          }
+        },
+        {
+          "index": 6,
+          "x": 170,
+          "y": 80,
+          "color": "#8fd3c7",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.22
+          }
+        },
+        {
+          "index": 7,
+          "x": 195,
+          "y": 78,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.59
+          }
+        },
+        {
+          "index": 8,
+          "x": 220,
+          "y": 75,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.96
+          }
+        },
+        {
+          "index": 9,
+          "x": 245,
+          "y": 72,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.33
+          }
+        },
+        {
+          "index": 10,
+          "x": 271,
+          "y": 67,
+          "color": "#8fd3c7",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.7
+          }
+        },
+        {
+          "index": 11,
+          "x": 296,
+          "y": 63,
+          "color": "#ffe6a3",
+          "radius": 20,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.42,
+            "night": 0.82,
+            "rain": 0.58
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.07
+          }
+        }
+      ],
+      "flickerCurve": "1 + amplitude * sin(2π * (t / periodMs + phase))",
+      "note": "灯泡不单独出图：加色光斑 + PNG 里的乳白灯珠合成为“点亮”"
+    },
+    "contactShadow": {
+      "color": "#1a120e",
+      "alpha": 0.26,
+      "heightRatio": 0.22,
+      "widthScale": 1.0,
+      "offsetY": -2,
+      "note": "户外道具落影；大树/长椅等静态影子已烘焙进 shadow-tree/道具图"
+    }
+  },
+  "logic": {
+    "entry": {
+      "x": 1,
+      "y": 10
+    },
+    "portals": [
+      {
+        "scene": "HOME",
+        "x": 0,
+        "y": 10,
+        "gate": "gate-home",
+        "label": "回小屋",
+        "note": "左侧木门；与 WorldLayouts GARDEN portal HOME(0,10) 对齐"
+      },
+      {
+        "scene": "BEACH",
+        "x": 23,
+        "y": 10,
+        "gate": "gate-beach",
+        "label": "去海边",
+        "note": "右侧栅栏缺口；与 WorldLayouts GARDEN portal BEACH(23,10) 对齐"
+      }
+    ],
+    "hotspots": [
+      {
+        "type": "LOOK_PLANTS",
+        "name": "花圃",
+        "x": 12,
+        "y": 8
+      },
+      {
+        "type": "READ",
+        "name": "树荫下读书",
+        "x": 17,
+        "y": 9
+      },
+      {
+        "type": "STARGAZE",
+        "name": "抬头看星星",
+        "x": 15,
+        "y": 12
+      },
+      {
+        "type": "REST",
+        "name": "花园长椅",
+        "x": 16,
+        "y": 9
+      }
+    ],
+    "obstacles": [
+      {
+        "kind": "pond",
+        "x": 3,
+        "y": 8,
+        "width": 6,
+        "height": 3
+      },
+      {
+        "kind": "tree",
+        "x": 18,
+        "y": 8,
+        "width": 3,
+        "height": 2
+      },
+      {
+        "kind": "flowerbed",
+        "x": 9,
+        "y": 5,
+        "width": 7,
+        "height": 3
+      },
+      {
+        "kind": "flowerbed",
+        "x": 17,
+        "y": 12,
+        "width": 5,
+        "height": 1
+      },
+      {
+        "kind": "bush",
+        "x": 3,
+        "y": 13,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "bush",
+        "x": 7,
+        "y": 13,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "bush",
+        "x": 13,
+        "y": 14,
+        "width": 1,
+        "height": 1
+      },
+      {
+        "kind": "bush",
+        "x": 20,
+        "y": 14,
+        "width": 1,
+        "height": 1
+      }
+    ],
+    "note": "逻辑格由服务端 WorldLayouts 权威；本段只做视觉提示与 e2e 锚点（坐标 = 逻辑格左上）"
+  }
+}

@@ -1,0 +1,34 @@
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.pixel-frame {
+  border: var(--pr-border);
+  background: var(--pr-surface);
+  border-radius: var(--pr-radius);
+  box-shadow: var(--pr-shadow-pixel);
+}
+
+.pixel-frame--inset {
+  border: 2px solid var(--pr-bg-deep);
+  box-shadow:
+    inset 0 0 0 2px var(--pr-line),
+    4px 4px 0 rgba(0, 0, 0, 0.25);
+}
+
+.pixel-divider {
+  height: 2px;
+  background: repeating-linear-gradient(90deg, var(--pr-line) 0 4px, transparent 4px 8px);
+  border: none;
+}
+
+.pixel-dots {
+  background-image: radial-gradient(rgba(244, 241, 232, 0.08) 1px, transparent 1px);
+  background-size: 8px 8px;
+}
+
+.focus-ring:focus-visible {
+  outline: 2px solid var(--pr-lamp);
+  outline-offset: 2px;
+}

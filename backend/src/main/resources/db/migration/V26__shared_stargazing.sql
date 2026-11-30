@@ -1,0 +1,1 @@
+ALTER TABLE shared_activity MODIFY COLUMN ref_id BIGINT NULL;

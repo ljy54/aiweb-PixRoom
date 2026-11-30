@@ -1,0 +1,69 @@
+/*
+ * 全站动效地基：滚动入场 + 路由进入。
+ * 只动 transform/opacity；位移用 steps()，透明度用 --pr-ease-out。
+ * base.css 的 reduced-motion 总开关会关掉所有 animation/transition，
+ * 这里再显式保证 .motion-reveal 内容可见（否则 opacity:0 会让内容消失）。
+ */
+
+/* 滚动入场：默认隐藏，v-reveal 命中 IntersectionObserver 后加 .is-revealed */
+.motion-reveal {
+  opacity: 0;
+  transform: translateY(var(--pr-motion-reveal-y));
+}
+
+.motion-reveal.is-revealed {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity var(--pr-dur-reveal) var(--pr-ease-out),
+    transform var(--pr-dur-reveal) var(--pr-ease-step-6);
+}
+
+/* 路由进入：只做进入、不做退场（避免 out-in 空等）；landing 由首页自身编排，不加此类 */
+.page-view {
+  animation: page-in var(--pr-dur-route) var(--pr-ease-step-4) both;
+}
+
+@keyframes page-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .motion-reveal,
+  .motion-reveal.is-revealed {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+
+  .page-view {
+    animation: none !important;
+  }
+}
+.listening-notes {
+  position: absolute;
+  inset-inline-start: 50%;
+  inset-block-end: 100%;
+  z-index: 512;
+  pointer-events: none;
+  white-space: nowrap;
+  color: var(--pr-lamp);
+  text-shadow: 1px 1px var(--pr-bg-deep);
+  animation: listening-notes 1.2s steps(5) infinite;
+}
+
+@keyframes listening-notes {
+  from { transform: translate(16px, 6px); }
+  to { transform: translate(22px, -8px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .listening-notes { display: none; }
+}

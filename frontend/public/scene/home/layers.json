@@ -1,0 +1,1135 @@
+{
+  "version": 1,
+  "scene": "HOME",
+  "style": "A+C",
+  "styleName": "暖木花园窗 + 星夜灯光",
+  "generatedBy": "frontend/scripts/assets/home_scene/generate.py",
+  "unit": "vpx",
+  "size": {
+    "width": 384,
+    "height": 256
+  },
+  "grid": {
+    "cols": 24,
+    "rows": 16,
+    "cellVpx": 16,
+    "floorTopRow": 10,
+    "wallRows": [
+      0,
+      9
+    ],
+    "floorRows": [
+      10,
+      15
+    ]
+  },
+  "logic": {
+    "entry": {
+      "x": 22,
+      "y": 11
+    },
+    "portals": [
+      {
+        "scene": "GARDEN",
+        "x": 23,
+        "y": 11
+      }
+    ],
+    "note": "逻辑格由服务端权威；本文件只做视觉表现，入口/门户坐标与 HomeLayoutProvider 对齐"
+  },
+  "floorLine": {
+    "y": 160,
+    "wallBottom": 160,
+    "note": "墙上沿 y=0，地板从 y=160 起"
+  },
+  "windowOpening": {
+    "x": 140,
+    "y": 40,
+    "width": 112,
+    "height": 88,
+    "note": "窗洞内容区 = 天空图尺寸；墙层在此矩形内 alpha=0"
+  },
+  "camera": {
+    "viewport": {
+      "width": 320,
+      "height": 224
+    },
+    "default": {
+      "x": 32,
+      "y": 16
+    },
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 64,
+      "maxY": 32
+    },
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "defaultScale": 3,
+    "snap": "integer",
+    "note": "320×224 居中取景（左右各可平移 32，上下各 16）；只允许整数倍缩放"
+  },
+  "layerOrder": [
+    {
+      "name": "SKY",
+      "z": 0
+    },
+    {
+      "name": "PARALLAX",
+      "z": 5,
+      "note": "M2 远景视差预留，当前未使用"
+    },
+    {
+      "name": "BACKDROP",
+      "z": 10
+    },
+    {
+      "name": "BACKDROP_DECOR",
+      "z": 12
+    },
+    {
+      "name": "FLOOR",
+      "z": 20
+    },
+    {
+      "name": "RUG",
+      "z": 30,
+      "note": "component.layer=1"
+    },
+    {
+      "name": "WALL_DECOR",
+      "z": 35,
+      "note": "component.layer=2"
+    },
+    {
+      "name": "WINDOW_DRESSING",
+      "z": 45,
+      "note": "窗帘：动态 SWAY，但固定在窗面平面，位于家具之后"
+    },
+    {
+      "name": "STRING_LIGHTS",
+      "z": 46
+    },
+    {
+      "name": "STATIC_FURNITURE",
+      "z": 50,
+      "note": "component.layer=3；同层按 y 排序"
+    },
+    {
+      "name": "DYNAMIC_FURNITURE",
+      "z": 70,
+      "note": "M3 可动部件（吊灯/抽屉等）"
+    },
+    {
+      "name": "ACTOR",
+      "z": 80
+    },
+    {
+      "name": "EFFECTS",
+      "z": 85,
+      "note": "雨/雪/尘埃/萤火粒子"
+    },
+    {
+      "name": "FOREGROUND",
+      "z": 90,
+      "note": "顶梁与前景遮挡"
+    },
+    {
+      "name": "LIGHTING",
+      "z": 100,
+      "note": "非图片层：环境色 + 加色灯光，见 lighting"
+    },
+    {
+      "name": "DOM_OVERLAY",
+      "z": 110,
+      "note": "Vue 覆盖层：HUD/抽屉/气泡"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "layer": "SKY",
+      "z": 0,
+      "src": "sky-day.png",
+      "x": 140,
+      "y": 40,
+      "width": 112,
+      "height": 88,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "窗外天空/天气/远景，尺寸=窗洞内容区；具体图由 sky.resolve 决定"
+    },
+    {
+      "id": "wall",
+      "layer": "BACKDROP",
+      "z": 10,
+      "src": "wall.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 160,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "transparency": {
+        "windowOpening": true
+      },
+      "description": "暖棕灰泥墙 + 木质护墙板 + 踢脚线；窗洞处 alpha=0"
+    },
+    {
+      "id": "door",
+      "layer": "BACKDROP_DECOR",
+      "z": 12,
+      "src": "door.png",
+      "x": 308,
+      "y": 48,
+      "width": 64,
+      "height": 112,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "右侧入口木门；门缝暖光由 lighting.door-leak 叠加"
+    },
+    {
+      "id": "window-frame",
+      "layer": "BACKDROP_DECOR",
+      "z": 13,
+      "src": "window-frame.png",
+      "x": 126,
+      "y": 34,
+      "width": 140,
+      "height": 110,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "窗框 + 十字窗棂 + 窗台；玻璃区域透明，仅留窗棂与反光"
+    },
+    {
+      "id": "floor",
+      "layer": "FLOOR",
+      "z": 20,
+      "src": "floor.png",
+      "x": 0,
+      "y": 160,
+      "width": 384,
+      "height": 96,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "横向木地板，靠墙更亮；木节/错缝固定随机种子"
+    },
+    {
+      "id": "curtains",
+      "layer": "WINDOW_DRESSING",
+      "z": 45,
+      "src": "curtains.png",
+      "x": 112,
+      "y": 26,
+      "width": 168,
+      "height": 128,
+      "anchor": "top-center",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "SWAY",
+        "axis": "bottom",
+        "amplitudePx": 2,
+        "periodMs": 5200,
+        "phase": 0.0,
+        "regions": {
+          "left": {
+            "x": 8,
+            "y": 4,
+            "width": 26,
+            "height": 124
+          },
+          "right": {
+            "x": 134,
+            "y": 4,
+            "width": 26,
+            "height": 124
+          },
+          "rod": {
+            "x": 0,
+            "y": 0,
+            "width": 168,
+            "height": 12
+          }
+        },
+        "note": "两片帘子独立摆动；rod 区域不动"
+      },
+      "description": "木杆 + 两片褶皱帘 + 薄荷束带；夜间被灯光染色"
+    },
+    {
+      "id": "string-lights",
+      "layer": "STRING_LIGHTS",
+      "z": 46,
+      "src": "string-lights.png",
+      "x": 12,
+      "y": 16,
+      "width": 300,
+      "height": 36,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacityByMode": {
+        "day": 0.55,
+        "dusk": 0.85,
+        "night": 1.0,
+        "rain": 1.0
+      },
+      "animation": {
+        "type": "TWINKLE",
+        "assetTimes": [
+          "dusk",
+          "night",
+          "rain"
+        ],
+        "note": "灯泡本体是乳白玻璃，点亮靠 lighting.stringLights 的加色光斑"
+      },
+      "description": "梁下串灯（C 方向纳入 A 房），12 颗灯泡，含薄荷冷暖交替"
+    },
+    {
+      "id": "beam",
+      "layer": "FOREGROUND",
+      "z": 90,
+      "src": "beam.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 18,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "顶部横梁（前景结构），梁下带投影，压出纵深"
+    },
+    {
+      "id": "foreground",
+      "layer": "FOREGROUND",
+      "z": 95,
+      "src": "foreground.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "垂藤 + 左右下角剪影，只压边缘，中央保持通透"
+    }
+  ],
+  "sky": {
+    "assetSize": {
+      "width": 112,
+      "height": 88
+    },
+    "assets": {
+      "day": {
+        "src": "sky-day.png",
+        "phase": [
+          "DAWN",
+          "DAY"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "晴日：太阳、云、绿丘、树、飞鸟"
+      },
+      "dusk": {
+        "src": "sky-dusk.png",
+        "phase": [
+          "DUSK"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "黄昏：低日、橙云带、紫褐山脊、早星"
+      },
+      "night": {
+        "src": "sky-night.png",
+        "phase": [
+          "NIGHT"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG",
+          "METEOR"
+        ],
+        "description": "星夜：月亮、星点、深蓝山脊、树影"
+      },
+      "rain": {
+        "src": "sky-rain.png",
+        "phase": [
+          "DAWN",
+          "DAY",
+          "DUSK",
+          "NIGHT"
+        ],
+        "weather": [
+          "RAIN",
+          "SNOW"
+        ],
+        "description": "阴雨：三层雨云、雾带、斜雨幕、地面反光"
+      }
+    },
+    "resolve": [
+      {
+        "id": "rain",
+        "when": {
+          "weather": [
+            "RAIN",
+            "SNOW"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY",
+            "DUSK",
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-rain.png",
+        "priority": 100,
+        "note": "雨/雪共用同一张阴雨天空，雪粒走 M2 的粒子层叠加"
+      },
+      {
+        "id": "night",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG",
+            "METEOR"
+          ],
+          "phases": [
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-night.png",
+        "priority": 50,
+        "note": "METEOR 在星空图上叠流星粒子"
+      },
+      {
+        "id": "dusk",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DUSK"
+          ]
+        },
+        "asset": "sky-dusk.png",
+        "priority": 40,
+        "note": "DAWN 复用 day 天空，由色板暖化（EnvironmentRuntime）"
+      },
+      {
+        "id": "day",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY"
+          ]
+        },
+        "asset": "sky-day.png",
+        "priority": 10,
+        "note": "默认兜底"
+      }
+    ],
+    "resolveOrder": "priority 降序取第一个命中；全部不命中用 fallback",
+    "fallback": "sky-night.png",
+    "byMode": {
+      "day": "sky-day.png",
+      "dusk": "sky-dusk.png",
+      "night": "sky-night.png",
+      "rain": "sky-rain.png"
+    },
+    "note": "天气只负责选图；云量/雨量/流星等动态叠加放 EFFECTS 粒子层（M2）"
+  },
+  "phases": {
+    "bands": [
+      {
+        "phase": "DAWN",
+        "fromHour": 5.0,
+        "toHour": 7.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DAY",
+        "fromHour": 7.0,
+        "toHour": 17.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DUSK",
+        "fromHour": 17.0,
+        "toHour": 20.0,
+        "mode": "dusk"
+      },
+      {
+        "phase": "NIGHT",
+        "fromHour": 20.0,
+        "toHour": 5.0,
+        "mode": "night"
+      }
+    ],
+    "modes": [
+      "day",
+      "dusk",
+      "night",
+      "rain"
+    ],
+    "note": "连续插值由 EnvironmentRuntime 在相邻 band 之间做颜色插值；mode 是 4 个视觉基线档"
+  },
+  "lighting": {
+    "model": "additive",
+    "composite": "ambient 先做一次整体罩色(over)，灯光用加色(add)叠在 LIGHTING 层",
+    "ambient": {
+      "day": {
+        "color": "#ffe3b8",
+        "alpha": 0.08,
+        "note": "午后暖光，整体提亮偏黄"
+      },
+      "dusk": {
+        "color": "#ff9a66",
+        "alpha": 0.12,
+        "note": "黄昏橙光，压低冷色"
+      },
+      "night": {
+        "color": "#1a2440",
+        "alpha": 0.46,
+        "note": "夜蓝罩色，压暗但不死黑"
+      },
+      "rain": {
+        "color": "#7d97ab",
+        "alpha": 0.26,
+        "note": "雨天冷灰，饱和度下降"
+      }
+    },
+    "vignette": {
+      "day": {
+        "color": "#2a211b",
+        "alpha": 0.07
+      },
+      "dusk": {
+        "color": "#2a1c26",
+        "alpha": 0.14
+      },
+      "night": {
+        "color": "#0b1220",
+        "alpha": 0.28
+      },
+      "rain": {
+        "color": "#1d2a33",
+        "alpha": 0.2
+      }
+    },
+    "lights": [
+      {
+        "id": "window-spill",
+        "kind": "AREA",
+        "shape": "rect",
+        "x": 140,
+        "y": 40,
+        "width": 112,
+        "height": 88,
+        "radius": 120,
+        "color": {
+          "day": "#ffe6b0",
+          "dusk": "#ffb066",
+          "night": "#9fb4d8",
+          "rain": "#b8c9d4"
+        },
+        "intensity": {
+          "day": 0.42,
+          "dusk": 0.3,
+          "night": 0.2,
+          "rain": 0.18
+        },
+        "flicker": null,
+        "note": "窗口溢光，只影响窗洞附近墙面/窗台"
+      },
+      {
+        "id": "window-shaft",
+        "kind": "SHAFT",
+        "polygon": [
+          [
+            148,
+            160
+          ],
+          [
+            244,
+            160
+          ],
+          [
+            300,
+            256
+          ],
+          [
+            92,
+            256
+          ]
+        ],
+        "radius": 0,
+        "color": {
+          "day": "#ffe6b0",
+          "dusk": "#ffb066",
+          "night": "#9fb4d8",
+          "rain": "#b8c9d4"
+        },
+        "intensity": {
+          "day": 0.46,
+          "dusk": 0.34,
+          "night": 0.12,
+          "rain": 0.12
+        },
+        "shaftPattern": {
+          "type": "window-cross",
+          "mullionWidth": 3,
+          "shadowRatio": 0.72,
+          "horizontalBandAt": 0.42,
+          "note": "光带里保留窗棂十字暗影，读起来才像“从这扇窗照进来”"
+        },
+        "flicker": null,
+        "note": "从窗口落到地面的光带，按 y 线性衰减；随云影整体做 ±15% 慢抖动"
+      },
+      {
+        "id": "floor-lamp-bedside",
+        "kind": "POINT",
+        "x": 56,
+        "y": 170,
+        "radius": 66,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#f2c14e",
+          "rain": "#f2c14e"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.28,
+          "night": 0.5,
+          "rain": 0.42
+        },
+        "flicker": null,
+        "note": "左床侧落地灯，17:00 后开灯，夜间最亮"
+      },
+      {
+        "id": "floor-lamp-desk",
+        "kind": "POINT",
+        "x": 264,
+        "y": 202,
+        "radius": 66,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#f2c14e",
+          "rain": "#f2c14e"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.3,
+          "night": 0.58,
+          "rain": 0.45
+        },
+        "flicker": null,
+        "note": "书桌侧落地灯，夜间最亮"
+      },
+      {
+        "id": "door-leak",
+        "kind": "LEAK",
+        "x": 312,
+        "y": 154,
+        "width": 56,
+        "height": 5,
+        "radius": 0,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#ffd27a",
+          "rain": "#ffd27a"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.2,
+          "night": 0.55,
+          "rain": 0.4
+        },
+        "flicker": {
+          "type": "flicker",
+          "periodMs": 1900,
+          "amplitude": 0.12,
+          "phase": 0.5
+        },
+        "note": "门缝暖光，门口地面有一小片光，暗示门外还有人"
+      },
+      {
+        "id": "rug-bounce",
+        "kind": "POINT",
+        "x": 192,
+        "y": 220,
+        "radius": 96,
+        "color": {
+          "day": "#ffcf8a",
+          "dusk": "#ffcf8a",
+          "night": "#ffcf8a",
+          "rain": "#ffd8a0"
+        },
+        "intensity": {
+          "day": 0.1,
+          "dusk": 0.14,
+          "night": 0.1,
+          "rain": 0.08
+        },
+        "flicker": null,
+        "note": "地毯区域的暖反弹光，避免夜间中央死黑"
+      }
+    ],
+    "stringLights": {
+      "asset": "string-lights.png",
+      "layer": "STRING_LIGHTS",
+      "wireColor": "#2a211b",
+      "curve": "sine",
+      "bulbs": [
+        {
+          "index": 0,
+          "x": 16,
+          "y": 25,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.0
+          }
+        },
+        {
+          "index": 1,
+          "x": 43,
+          "y": 28,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.37
+          }
+        },
+        {
+          "index": 2,
+          "x": 69,
+          "y": 31,
+          "color": "#8fd3c7",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.74
+          }
+        },
+        {
+          "index": 3,
+          "x": 96,
+          "y": 33,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.11
+          }
+        },
+        {
+          "index": 4,
+          "x": 122,
+          "y": 35,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.48
+          }
+        },
+        {
+          "index": 5,
+          "x": 149,
+          "y": 36,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.85
+          }
+        },
+        {
+          "index": 6,
+          "x": 175,
+          "y": 36,
+          "color": "#8fd3c7",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.22
+          }
+        },
+        {
+          "index": 7,
+          "x": 202,
+          "y": 35,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.59
+          }
+        },
+        {
+          "index": 8,
+          "x": 228,
+          "y": 33,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.96
+          }
+        },
+        {
+          "index": 9,
+          "x": 255,
+          "y": 31,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2400,
+            "amplitude": 0.22,
+            "phase": 0.33
+          }
+        },
+        {
+          "index": 10,
+          "x": 281,
+          "y": 28,
+          "color": "#8fd3c7",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2660,
+            "amplitude": 0.22,
+            "phase": 0.7
+          }
+        },
+        {
+          "index": 11,
+          "x": 308,
+          "y": 25,
+          "color": "#ffe6a3",
+          "radius": 22,
+          "intensity": {
+            "day": 0.0,
+            "dusk": 0.45,
+            "night": 0.85,
+            "rain": 0.6
+          },
+          "flicker": {
+            "type": "twinkle",
+            "periodMs": 2920,
+            "amplitude": 0.22,
+            "phase": 0.07
+          }
+        }
+      ],
+      "flickerCurve": "1 + amplitude * sin(2π * (t / periodMs + phase))",
+      "note": "灯泡不单独出图：加色光斑 + PNG 里的乳白灯珠合成为“点亮”"
+    },
+    "contactShadow": {
+      "color": "#1a120e",
+      "alpha": 0.3,
+      "heightRatio": 0.24,
+      "widthScale": 1.05,
+      "offsetY": -2,
+      "note": "家具落地阴影，随 sprite 一起画，让每件家具“坐”在地板上"
+    },
+    "previewTimeMs": 900
+  },
+  "componentCompat": {
+    "userPaletteMode": "preserve",
+    "outline": {
+      "color": "#241a15",
+      "mode": "none",
+      "note": "用户组件不强制加描边；只在色板对比过低时提示"
+    },
+    "tintByMode": {
+      "day": {
+        "color": "#ffe3b8",
+        "alpha": 0.06
+      },
+      "dusk": {
+        "color": "#ff9a66",
+        "alpha": 0.12
+      },
+      "night": {
+        "color": "#2a3a56",
+        "alpha": 0.3
+      },
+      "rain": {
+        "color": "#7d97ab",
+        "alpha": 0.18
+      }
+    },
+    "maxPalette": 16,
+    "minContrast": 0.1,
+    "note": "用户自绘组件保持原始像素与色板，只叠加上面的模式色罩与灯光，不做重绘/换色"
+  },
+  "seedLayout": {
+    "note": "参考构图，服务端 V18 种子可照此排；坐标是逻辑格（左上锚点）",
+    "placements": [
+      {
+        "key": "photo-wall",
+        "component": "photo-wall",
+        "x": 2,
+        "y": 2,
+        "layer": 2,
+        "z": 0
+      },
+      {
+        "key": "wall-clock",
+        "component": "wall-clock",
+        "x": 17,
+        "y": 3,
+        "layer": 2,
+        "z": 0
+      },
+      {
+        "key": "bed",
+        "component": "wood-bed",
+        "x": 1,
+        "y": 11,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "reading-lamp",
+        "component": "floor-lamp",
+        "x": 3,
+        "y": 10,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "reading-chair",
+        "component": "wood-chair",
+        "x": 3,
+        "y": 13,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "plant-corner",
+        "component": "green-plant",
+        "x": 2,
+        "y": 14,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "plant-window",
+        "component": "green-plant",
+        "x": 13,
+        "y": 10,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "plant-floor",
+        "component": "green-plant",
+        "x": 9,
+        "y": 14,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "rug",
+        "component": "round-rug",
+        "x": 11,
+        "y": 13,
+        "layer": 1,
+        "z": 0
+      },
+      {
+        "key": "desk",
+        "component": "wood-desk",
+        "x": 14,
+        "y": 12,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "cup",
+        "component": "water-cup",
+        "x": 15,
+        "y": 12,
+        "layer": 3,
+        "z": 1
+      },
+      {
+        "key": "desk-chair",
+        "component": "wood-chair",
+        "x": 15,
+        "y": 13,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "desk-lamp",
+        "component": "floor-lamp",
+        "x": 16,
+        "y": 12,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "shelf",
+        "component": "wood-shelf",
+        "x": 17,
+        "y": 10,
+        "layer": 3,
+        "z": 0
+      },
+      {
+        "key": "plant-door",
+        "component": "green-plant",
+        "x": 18,
+        "y": 13,
+        "layer": 3,
+        "z": 0
+      }
+    ]
+  },
+  "components": {
+    "src": "components.json",
+    "count": 10,
+    "keys": [
+      "wood-bed",
+      "wood-desk",
+      "wood-chair",
+      "wood-shelf",
+      "floor-lamp",
+      "green-plant",
+      "round-rug",
+      "wall-clock",
+      "photo-wall",
+      "water-cup"
+    ],
+    "note": "10 件重绘版种子家具；字段与 pixel_component 对齐"
+  }
+}

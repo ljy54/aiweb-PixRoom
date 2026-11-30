@@ -1,0 +1,74 @@
+{
+  "form": "HUMANOID",
+  "selectedDirection": "A",
+  "frameWidth": 32,
+  "frameHeight": 48,
+  "anchor": {
+    "x": 16,
+    "y": 45
+  },
+  "directions": [
+    "down",
+    "up",
+    "side"
+  ],
+  "sideMirror": true,
+  "fps": 10,
+  "clips": [
+    {
+      "name": "idle",
+      "frames": 4,
+      "loop": true
+    },
+    {
+      "name": "walk",
+      "frames": 6,
+      "loop": true
+    },
+    {
+      "name": "sit",
+      "frames": 2,
+      "loop": false
+    },
+    {
+      "name": "swing",
+      "frames": 2,
+      "loop": true
+    },
+    {
+      "name": "swim",
+      "frames": 4,
+      "loop": true
+    },
+    {
+      "name": "look_up",
+      "frames": 2,
+      "loop": false
+    },
+    {
+      "name": "talk",
+      "frames": 2,
+      "loop": true
+    },
+    {
+      "name": "sleep",
+      "frames": 2,
+      "loop": true
+    },
+    {
+      "name": "wave",
+      "frames": 3,
+      "loop": false
+    }
+  ],
+  "portrait": {
+    "width": 256,
+    "height": 384,
+    "usage": [
+      "pet-page",
+      "avatar"
+    ]
+  },
+  "sceneUsage": "humanoid sprite only; portrait not used in scene",
+  "palette": "palette.json"
+}

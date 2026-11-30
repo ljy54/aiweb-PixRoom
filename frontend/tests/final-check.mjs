@@ -1,0 +1,23 @@
+import { chromium } from 'playwright'
+const BASE = process.env.PIXROOM_BASE ?? 'http://localhost:5176'
+const errors = []
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1000 } })
+const page = await ctx.newPage()
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)) })
+page.on('pageerror', (e) => errors.push('pageerror: ' + String(e).slice(0, 160)))
+await page.goto(BASE + '/', { waitUntil: 'networkidle' })
+const landing = await page.evaluate(() => ({ imgs: [...document.querySelectorAll('img')].filter((i) => i.naturalWidth > 0).length, video: document.querySelectorAll('video').length }))
+console.log('FINAL landing', JSON.stringify(landing))
+await ctx.request.post(BASE + '/api/auth/login', { data: { username: 'demo', password: 'pixroom123' } })
+await page.goto(BASE + '/room', { waitUntil: 'networkidle' })
+await page.locator('.room-layout').waitFor()
+console.log('FINAL room placements', await page.locator('.room-placement').count())
+await page.goto(BASE + '/explore', { waitUntil: 'networkidle' })
+await page.locator('.post-card').first().waitFor()
+console.log('FINAL explore cards', await page.locator('.post-card').count())
+await page.goto(BASE + '/studio', { waitUntil: 'networkidle' })
+await page.locator('.pixel-canvas').waitFor()
+console.log('FINAL studio canvas ok')
+console.log('FINAL errors', JSON.stringify([...new Set(errors.filter((e) => !e.includes('401')))]))
+await browser.close()

@@ -1,0 +1,188 @@
+{
+  "frameWidth": 64,
+  "frameHeight": 96,
+  "anchor": {
+    "x": 32,
+    "y": 90
+  },
+  "fps": 10,
+  "rows": [
+    {
+      "direction": "down",
+      "clips": [
+        {
+          "name": "idle",
+          "from": 0,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "from": 4,
+          "count": 6,
+          "loop": true
+        },
+        {
+          "name": "sit",
+          "from": 10,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "swing",
+          "from": 12,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "swim",
+          "from": 14,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "look_up",
+          "from": 18,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "talk",
+          "from": 20,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "from": 22,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "wave",
+          "from": 24,
+          "count": 3,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "direction": "up",
+      "clips": [
+        {
+          "name": "idle",
+          "from": 0,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "from": 4,
+          "count": 6,
+          "loop": true
+        },
+        {
+          "name": "sit",
+          "from": 10,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "swing",
+          "from": 12,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "swim",
+          "from": 14,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "look_up",
+          "from": 18,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "talk",
+          "from": 20,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "from": 22,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "wave",
+          "from": 24,
+          "count": 3,
+          "loop": false
+        }
+      ]
+    },
+    {
+      "direction": "side",
+      "clips": [
+        {
+          "name": "idle",
+          "from": 0,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "walk",
+          "from": 4,
+          "count": 6,
+          "loop": true
+        },
+        {
+          "name": "sit",
+          "from": 10,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "swing",
+          "from": 12,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "swim",
+          "from": 14,
+          "count": 4,
+          "loop": true
+        },
+        {
+          "name": "look_up",
+          "from": 18,
+          "count": 2,
+          "loop": false
+        },
+        {
+          "name": "talk",
+          "from": 20,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "sleep",
+          "from": 22,
+          "count": 2,
+          "loop": true
+        },
+        {
+          "name": "wave",
+          "from": 24,
+          "count": 3,
+          "loop": false
+        }
+      ]
+    }
+  ]
+}

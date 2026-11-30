@@ -1,0 +1,5 @@
+import {it,expect} from 'vitest'
+import {PetPerformanceController} from '@/scene/core/performance'
+import {defaultInteraction} from '@/scene/core/interaction'
+it('projects server timing and allows interruption at every phase',()=>{const c=new PetPerformanceController();const input={spec:defaultInteraction('SEAT'),actorPos:{x:0,y:0},startedAt:0,approachEndsAt:100,endsAt:1000,reducedMotion:false};expect([0,100,250,1000,1200].map(now=>c.update({...input,now}).phase)).toEqual(['APPROACH','ALIGN','PERFORM','EXIT','IDLE']);expect(c.update({...input,now:1010,spec:null}).phase).toBe('IDLE');expect(c.interrupt()).toBe('IDLE')})
+it('handles special states, reduced motion and invalid clocks',()=>{const c=new PetPerformanceController();const i={now:0,spec:defaultInteraction('REST'),actorPos:{x:0,y:0},reducedMotion:true};for(const current of ['SLEEP','TRAVEL','TALK'] as const)expect(c.update({...i,current}).phase).toBe(current);expect(c.update(i).phase).toBe('PERFORM');expect(()=>c.update({...i,now:NaN})).toThrow()})

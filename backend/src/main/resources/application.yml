@@ -1,0 +1,119 @@
+server:
+  port: 8080
+  compression:
+    enabled: true
+    min-response-size: 1024
+    mime-types: application/javascript,text/javascript,text/css,text/html,application/json,image/svg+xml
+
+spring:
+  profiles:
+    default: local
+  config:
+    import: optional:file:./config/application-local.yml,optional:file:./backend/config/application-local.yml
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: ${DB_URL:jdbc:mysql://localhost:3306/pixroom?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true}
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:}
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+    baseline-on-migrate: false
+  mail:
+    host: ${MAIL_HOST:smtp.qq.com}
+    port: ${MAIL_PORT:587}
+    username: ${MAIL_USERNAME:}
+    password: ${MAIL_PASSWORD:}
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.starttls.enable: true
+      mail.smtp.starttls.required: true
+      mail.smtp.connectiontimeout: 5000
+      mail.smtp.timeout: 5000
+      mail.smtp.writetimeout: 5000
+  servlet:
+    multipart:
+      max-file-size: 32MB
+      max-request-size: 33MB
+  jackson:
+    time-zone: Asia/Shanghai
+    default-property-inclusion: non_null
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+    log-impl: org.apache.ibatis.logging.nologging.NoLoggingImpl
+  global-config:
+    db-config:
+      id-type: auto
+      logic-delete-field: deleted
+      logic-delete-value: 1
+      logic-not-delete-value: 0
+  mapper-locations: classpath:/mapper/**/*.xml
+
+app:
+  origin: ${APP_ORIGIN:http://127.0.0.1:5173}
+  account-recovery:
+    base-url: ${ACCOUNT_RECOVERY_BASE_URL:${app.origin}}
+    from: ${MAIL_FROM:}
+  jwt-secret: ${JWT_SECRET:}
+  # 用户自带模型 Key 的加密主密钥；缺省回退 JWT_SECRET
+  data-secret: ${APP_DATA_SECRET:}
+  jwt-days: 7
+  storage-root: ${STORAGE_ROOT:./data/uploads}
+  max-upload-bytes: 5242880
+  # 小鲸自主生活：调度独立于页面；模型不可用时只保留真实状态与已接受计划。
+  life:
+    enabled: ${LIFE_ENABLED:true}
+    scheduler-enabled: ${LIFE_SCHEDULER_ENABLED:true}
+    scheduler-delay-ms: ${LIFE_SCHEDULER_DELAY_MS:1000}
+    batch-size: 20
+    lease-seconds: 90
+    planner-timeout-seconds: 30
+    thought-expiry-minutes: 180
+    plan-expiry-minutes: 30
+    wait-min-seconds: 30
+    wait-max-seconds: 900
+    offline-window-hours: 24
+    active-window-hours: 24
+
+ai:
+  enabled: ${AI_ENABLED:true}
+  base-url: ${AI_BASE_URL:https://open.bigmodel.cn/api/paas}
+  completions-path: ${AI_COMPLETIONS_PATH:/v4/chat/completions}
+  api-key: ${AI_API_KEY:}
+  model: ${AI_MODEL:glm-4.7-flash}
+  temperature: 0.8
+  max-tokens: 600
+  daily-limit: 40
+  timeout-seconds: 60
+  max-input-chars: 800
+  tts:
+    # 本机 MeloTTS：模型安装后即可使用（ai.tts.melo.dir），不受此开关影响；
+    # enabled 只控制远程智谱语音；浏览器 TTS 仍是前端兜底。
+    enabled: ${AI_TTS_ENABLED:false}
+    api-key: ${AI_TTS_API_KEY:}
+    melo:
+      dir: ${AI_TTS_MELO_DIR:./data/tts/melo}
+      python: ${AI_TTS_MELO_PYTHON:python}
+
+# 记忆生命周期（见 docs/24）：到期自动归档，归档满恢复期后清理正文。
+# 回滚时先把 MEMORY_PURGE_ENABLED 设成 false；归档与读取过滤保持生效。
+pixroom:
+  memory:
+    purge-enabled: ${MEMORY_PURGE_ENABLED:true}
+    maintenance-ms: ${MEMORY_MAINTENANCE_MS:60000}
+    recent-days: ${MEMORY_RECENT_DAYS:5}
+    shared-days: ${MEMORY_SHARED_DAYS:14}
+    long-term-days: ${MEMORY_LONG_TERM_DAYS:30}
+    recovery-days: ${MEMORY_RECOVERY_DAYS:7}
+  pet:
+    # 「小鲸的一天」与运行日志保留天数；到期分批删除，里程碑和进行中的计划不动。
+    retention-days: ${PET_RETENTION_DAYS:30}
+    cleanup-ms: ${PET_CLEANUP_MS:21600000}
+    cleanup-initial-ms: ${PET_CLEANUP_INITIAL_MS:60000}
+
+logging:
+  level:
+    com.pixroom: info
+    org.flywaydb: info

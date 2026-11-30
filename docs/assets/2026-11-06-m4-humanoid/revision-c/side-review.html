@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小鲸 · 侧面场景尺寸对照</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#202937;color:#f2f4fa;font:16px/1.6 system-ui,sans-serif}main{max-width:980px;margin:auto;padding:28px 16px}h1{font-size:24px}figure{margin:0}section{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}article{background:#29394a;padding:18px;border-radius:6px}canvas{image-rendering:pixelated;display:inline-block;vertical-align:bottom;margin-right:16px}img{max-width:100%;margin-top:16px}p{color:#cdd8ea;font-size:14px}
+</style><main><h1>小鲸的侧面</h1><p>同一屏幕占位对照。每组左侧为场景尺寸，右侧为放大三倍查看。</p><section id="views"></section><figure><img src="turnaround.png" alt="C 版人形小鲸的正面、右侧面与背面设计"><figcaption>三视图候选 C</figcaption></figure></main>
+<script>
+async function load(src){const im=new Image();im.src=src;await im.decode();return im}
+async function compare(){
+ const [old,art]=await Promise.all([load('../selected-a/side.png'),load('turnaround.png')])
+ const groups=[
+  ['现用侧面 · 32 × 48',old,[0,0,32,48],32,48],
+  ['C 版 · 32 × 48',art,[623,62,478,766],32,48],
+  ['C 版 · 64 × 96',art,[623,62,478,766],64,96],
+ ]
+ for(const [name,image,rect,w,h] of groups){
+  const article=document.createElement('article'),label=document.createElement('p')
+  label.textContent=name;article.append(label)
+  for(const scale of [1,3]){
+   const canvas=document.createElement('canvas');canvas.width=w;canvas.height=h
+   canvas.style.width=32*scale+'px';canvas.style.height=48*scale+'px'
+   const ctx=canvas.getContext('2d')
+   ctx.imageSmoothingQuality='high'
+   if(image===old)ctx.drawImage(image,0,0)
+   else{const height=45*w/32,width=height*rect[2]/rect[3];ctx.drawImage(image,...rect,(w-width)/2,0,width,height)}
+   article.append(canvas)
+  }
+  document.getElementById('views').append(article)
+ }
+}
+compare()
+</script></html>

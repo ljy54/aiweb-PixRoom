@@ -1,0 +1,111 @@
+@font-face {
+  font-family: 'Fusion Pixel';
+  src: url('/fonts/fusion-pixel-12px-proportional-zh_hans.woff2') format('woff2');
+  font-display: swap;
+  font-weight: 400;
+}
+
+:root {
+  --pr-bg: #171a21;
+  --pr-bg-deep: #10131a;
+  --pr-surface: #212734;
+  --pr-surface-2: #2c3444;
+  --pr-surface-3: #353f52;
+  --pr-line: #3a4152;
+  --pr-line-strong: #4a556b;
+
+  --pr-text: #f4f1e8;
+  --pr-muted: #a7afbf;
+  --pr-muted-2: #a0aabc;
+
+  --pr-lamp: #f2c14e;
+  --pr-lamp-soft: #f6d98a;
+  --pr-coral: #f2836b;
+  --pr-mint: #8fd3c7;
+  --pr-blue: #7aa7ff;
+  --pr-danger: #ef6b6b;
+  --pr-success: #8fd3a7;
+
+  --pr-wall-night: #232c3d;
+  --pr-wall-dawn: #3a3040;
+  --pr-wall-garden: #24382f;
+  --pr-wall-star: #1b2130;
+  --pr-floor-wood: #4a382c;
+  --pr-floor-tile: #39404e;
+  --pr-floor-carpet: #423540;
+  --pr-floor-grass: #2f3b2c;
+
+  --pr-font-display: 'Fusion Pixel', 'Microsoft YaHei', monospace;
+  --pr-font-body: 'Noto Sans SC', 'Microsoft YaHei', 'PingFang SC', system-ui, sans-serif;
+
+  /* type scale：12px 是 Fusion Pixel 的清晰基准，正文 15px 保证中文可读 */
+  --pr-fs-2xs: 12px; /* 标签、微标签、画面角标 */
+  --pr-fs-xs: 13px; /* 小号控件、辅助说明 */
+  --pr-fs-sm: 14px; /* 按钮、次要正文 */
+  --pr-fs-base: 15px; /* 正文 */
+  --pr-fs-md: 16px; /* 强调正文、小标题 */
+  --pr-fs-lg: 18px; /* h3 */
+  --pr-fs-xl: 24px; /* h2 */
+  --pr-fs-2xl: 32px; /* h1 */
+
+  --pr-space-1: 4px;
+  --pr-space-2: 8px;
+  --pr-space-3: 12px;
+  --pr-space-4: 16px;
+  --pr-space-5: 24px;
+  --pr-space-6: 32px;
+  --pr-space-7: 48px;
+  --pr-space-8: 64px;
+
+  --pr-radius: 2px;
+  --pr-border: 2px solid var(--pr-line);
+  --pr-border-strong: 2px solid var(--pr-line-strong);
+  --pr-shadow-pixel: 4px 4px 0 rgba(0, 0, 0, 0.28);
+  --pr-shadow-modal: 8px 8px 0 rgba(0, 0, 0, 0.35);
+
+  --pr-z-room: 10;
+  --pr-z-pet: 20;
+  --pr-z-header: 100;
+  --pr-z-drawer: 200;
+  --pr-z-dialog: 300;
+  --pr-z-toast: 400;
+
+  --pr-header-h: 56px;
+  --pr-nav-w: 220px;
+  --pr-sidebar-w: 300px;
+
+  /* motion: duration */
+  --pr-dur-fast: 90ms; /* hover / focus */
+  --pr-dur-base: 140ms; /* 常规过渡（兼容现有 --pr-transition） */
+  --pr-dur-slow: 220ms; /* 弹层、导航指示器、morph */
+  --pr-dur-route: 180ms; /* 路由进入 */
+  --pr-dur-reveal: 480ms; /* 滚动入场上限 */
+
+  /* motion: pixel easing —— 位移/尺寸用 steps()，只有 opacity 用 --pr-ease-out */
+  --pr-ease-step-2: steps(2, end);
+  --pr-ease-step-4: steps(4, end);
+  --pr-ease-step-6: steps(6, end);
+  --pr-ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+
+  /* motion: distance */
+  --pr-motion-lift: 2px;
+  --pr-motion-reveal-y: 12px;
+  --pr-motion-stagger: 60ms;
+
+  --pr-transition: var(--pr-dur-base) var(--pr-ease-out);
+}
+
+/* reduced-motion 时动效 token 归零（base.css 的全局总开关仍兜底） */
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --pr-dur-fast: 1ms;
+    --pr-dur-base: 1ms;
+    --pr-dur-slow: 1ms;
+    --pr-dur-route: 1ms;
+    --pr-dur-reveal: 1ms;
+    --pr-motion-lift: 0px;
+    --pr-motion-reveal-y: 0px;
+    --pr-motion-stagger: 0ms;
+    --pr-transition: 0ms linear;
+  }
+}

@@ -1,0 +1,22 @@
+CREATE TABLE `pet_life_event` (
+  `id` bigint NOT NULL AUTO_INCREMENT,
+  `user_id` bigint NOT NULL,
+  `pet_id` bigint NOT NULL,
+  `scene` varchar(16) NOT NULL DEFAULT 'HOME',
+  `event_type` varchar(24) NOT NULL,
+  `origin` varchar(16) NOT NULL,
+  `title` varchar(80) NOT NULL,
+  `detail` varchar(300) DEFAULT NULL,
+  `component_id` bigint DEFAULT NULL,
+  `dedupe_key` char(64) NOT NULL,
+  `occurred_at` datetime(3) NOT NULL,
+  `created_at` datetime(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3),
+  PRIMARY KEY (`id`),
+  UNIQUE KEY `uk_life_dedupe` (`user_id`,`dedupe_key`),
+  KEY `idx_life_user_time` (`user_id`,`occurred_at`),
+  KEY `idx_life_pet_time` (`pet_id`,`occurred_at`),
+  KEY `fk_life_component` (`component_id`),
+  CONSTRAINT `fk_life_user` FOREIGN KEY (`user_id`) REFERENCES `app_user` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_life_pet` FOREIGN KEY (`pet_id`) REFERENCES `pet` (`id`) ON DELETE CASCADE,
+  CONSTRAINT `fk_life_component` FOREIGN KEY (`component_id`) REFERENCES `pixel_component` (`id`) ON DELETE SET NULL
+) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_0900_ai_ci;

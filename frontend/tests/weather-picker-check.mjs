@@ -1,0 +1,100 @@
+import {chromium,expect} from '@playwright/test'
+import assert from 'node:assert/strict'
+import {mkdirSync,writeFileSync} from 'node:fs'
+import {createTestAccount,api} from './helpers/account.mjs'
+const BASE=process.env.PIXROOM_BASE??'http://localhost:5176'
+assert.ok(!['5173','8080'].includes(new URL(BASE).port),'Weather E2E must use an isolated environment')
+mkdirSync('screenshots/weather',{recursive:true})
+const browser=await chromium.launch({channel:'chromium'})
+try{
+ const context=await browser.newContext({viewport:{width:1440,height:1000}}),page=await context.newPage(),errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const credentials=await createTestAccount(context,BASE,'weather')
+ const call=(m,p,d)=>api(context,BASE,m,p,d)
+ await call('POST','/world/reconcile',{});await call('PUT','/pet/autonomy-settings',{enabled:false});await call('PUT','/pet/form',{form:'HUMANOID'})
+ const initial=await call('GET','/world')
+ assert.equal(initial.environment.manual,false)
+ assert.equal((await context.request.put(BASE+'/api/world/environment',{data:{weather:'INVALID'}})).status(),400)
+ await page.goto(BASE+'/room',{waitUntil:'domcontentloaded'})
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.petForm==='HUMANOID'&&window.__pixroomSceneStats?.()?.petFacing==='down'&&window.__pixroomSceneStats?.()?.backdrop==='HOME')
+ console.log('PASS human idle faces front in Pixi')
+ const picker=page.locator('.weather-picker:visible')
+ const initialLayout=await page.evaluate(()=>window.__pixroomSceneStats().layoutRebuilds)
+ await picker.getByRole('button',{name:'雨',exact:true}).click()
+ await expect.poll(async()=> (await call('GET','/world/environment')).weatherOverride).toBe('RAIN')
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.weather==='RAIN'&&window.__pixroomSceneStats?.()?.fx.kind==='rain')
+ assert.equal(await page.evaluate(()=>window.__pixroomSceneStats().layoutRebuilds),initialLayout)
+ await expect(picker).toContainText('手动天气')
+ await page.screenshot({path:'screenshots/weather/manual-rain.png'})
+ await page.evaluate(()=>localStorage.setItem('pixroom:day-phase-override','DAY'))
+ await picker.getByRole('button',{name:'夜晚',exact:true}).click()
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.phase==='NIGHT')
+ await page.reload({waitUntil:'domcontentloaded'})
+ await expect(picker.getByRole('button',{name:'雨',exact:true})).toHaveAttribute('aria-pressed','true')
+ await expect(picker.getByRole('button',{name:'夜晚',exact:true})).toHaveAttribute('aria-pressed','true')
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.phase==='NIGHT')
+ await picker.getByRole('button',{name:'雪',exact:true}).click()
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.fx.kind==='snow')
+ await page.screenshot({path:'screenshots/weather/manual-snow.png'})
+ await picker.getByRole('button',{name:'流星',exact:true}).click()
+ await page.waitForFunction(()=>window.__pixroomSceneStats?.()?.weather==='METEOR'&&window.__pixroomSceneStats?.()?.phase==='NIGHT')
+ assert.equal((await call('GET','/world/environment')).phaseOverride,'NIGHT')
+ await page.screenshot({path:'screenshots/weather/manual-meteor.png'})
+ console.log('PASS rain/snow/meteor, server phase overrides stale local settings, reload, no layout rebuild')
+
+ const other=await browser.newContext();await createTestAccount(other,BASE,'weatherother')
+ assert.equal((await api(other,BASE,'GET','/world/environment')).manual,false)
+ const device=await browser.newContext();assert.ok((await device.request.post(BASE+'/api/auth/login',{data:credentials})).ok())
+ const devicePage=await device.newPage();await devicePage.goto(BASE+'/room',{waitUntil:'domcontentloaded'})
+ await expect(devicePage.locator('.weather-picker:visible').getByRole('button',{name:'流星',exact:true})).toHaveAttribute('aria-pressed','true')
+ await page.getByRole('button',{name:'我的世界',exact:true}).click()
+ for(const scene of ['HOME','GARDEN','BEACH']){
+  await page.locator(`[data-scene-tab="${scene}"]`).click()
+  await page.waitForFunction(code=>window.__pixroomSceneStats?.()?.backdrop===code&&window.__pixroomSceneStats?.()?.weather==='METEOR',scene)
+ }
+ await expect(picker.getByRole('button',{name:'流星',exact:true})).toHaveAttribute('aria-pressed','true')
+ await page.screenshot({path:'screenshots/weather/world-weather-hud.png'})
+ await picker.getByRole('button',{name:'恢复自动',exact:true}).click()
+ await expect.poll(async()=> (await call('GET','/world/environment')).manual).toBe(false)
+ await expect(picker.getByRole('button',{name:'自动天气',exact:true})).toHaveAttribute('aria-pressed','true')
+ await expect(picker.getByRole('button',{name:'自动',exact:true})).toHaveAttribute('aria-pressed','true')
+ console.log('PASS per-user isolation, second device, all three scenes, reset both overrides')
+
+ // Repeatedly destroy one stage while the next uses Pixi's shared resource pools.
+ for(let cycle=0;cycle<4;cycle++)for(const scene of ['GARDEN','BEACH','HOME']){
+  await page.locator(`[data-scene-tab="${scene}"]`).click()
+  await page.waitForFunction(code=>window.__pixroomSceneStats?.()?.backdrop===code,scene)
+  await page.waitForTimeout(70)
+ }
+ await page.getByRole('button',{name:'返回我的小屋',exact:true}).click()
+ for(let cycle=0;cycle<3;cycle++){
+  await page.getByRole('button',{name:'相机',exact:true}).click()
+  await expect(page.getByRole('dialog').locator('canvas')).toBeVisible()
+  await page.keyboard.press('Escape')
+  await expect(page.getByRole('dialog')).toHaveCount(0)
+  await page.waitForTimeout(70)
+ }
+ console.log('PASS repeated scene/camera teardown preserves live Pixi stages')
+
+ const room=await call('GET','/room')
+ assert.equal((await other.request.get(BASE+`/api/rooms/${room.id}/environment`)).status(),403)
+ await call('POST','/posts',{type:'ROOM',title:'天气验收房间',roomId:room.id})
+ await call('PUT','/world/environment',{weather:'RAIN',phase:'NIGHT'})
+ const guest=await browser.newContext(),response=await guest.request.get(BASE+`/api/rooms/${room.id}/environment`)
+ assert.ok(response.ok());const publicEnv=(await response.json()).data
+ assert.equal(publicEnv.weather,'RAIN');assert.equal(publicEnv.phase,'NIGHT');assert.equal(publicEnv.manual,true)
+ assert.deepEqual((await call('GET','/world')).actor,initial.actor)
+ console.log('PASS private room protection, visitor sees owner environment, activity/position unchanged')
+ await page.goto(BASE+'/room?renderer=legacy',{waitUntil:'domcontentloaded'})
+ await expect(picker.getByRole('group',{name:'天气选择'})).toHaveCount(0)
+ await picker.getByRole('button',{name:'白天',exact:true}).click()
+ await expect(page.locator('.day-phase')).toHaveAttribute('data-day-phase','DAY')
+ await expect(page.locator('.room-stage__pet .pet-actor__sprite')).toHaveCSS('background-position-y','0%')
+ await page.setViewportSize({width:390,height:900});await page.goto(BASE+'/room',{waitUntil:'domcontentloaded'})
+ await expect(picker.getByRole('button',{name:'雨',exact:true})).toHaveAttribute('aria-pressed','true')
+ assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false)
+ await call('PUT','/world/environment',{weather:'RAIN',phase:'NIGHT'})
+ writeFileSync('screenshots/weather/restart-proof.json',JSON.stringify({username:credentials.username,roomId:room.id,weather:'RAIN',phase:'NIGHT'}))
+ assert.deepEqual(errors,[])
+ console.log('PASS legacy phase and human frontal idle; 390px controls; restart proof saved; no browser errors')
+}finally{await browser.close()}

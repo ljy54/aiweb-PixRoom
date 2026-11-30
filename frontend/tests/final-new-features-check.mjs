@@ -1,0 +1,21 @@
+import { chromium } from 'playwright'
+const BASE = process.env.PIXROOM_BASE ?? 'http://localhost:5176'
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1100 } })
+const page = await ctx.newPage()
+const errors = []
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 160)) })
+await ctx.request.post(BASE + '/api/auth/login', { data: { username: 'demo', password: 'pixroom123' } })
+await page.goto(BASE + '/room', { waitUntil: 'networkidle' })
+await page.locator('.diary-card').first().waitFor()
+console.log('room diary cards', await page.locator('.diary-card').count())
+await page.goto(BASE + '/pet', { waitUntil: 'networkidle' })
+await page.locator('.pet-diary .diary-card').first().waitFor()
+console.log('pet diary cards', await page.locator('.pet-diary .diary-card').count())
+await page.getByRole('button', { name: '模型设置' }).click()
+const dlg = page.getByRole('dialog').filter({ hasText: 'AI 接入设置' })
+await dlg.getByText('AI 接入设置').waitFor()
+const text = await dlg.innerText()
+console.log('default provider prefilled:', text.includes('智谱 GLM'), '| masked absent:', !text.includes('已保存 Key'))
+console.log('errors', JSON.stringify([...new Set(errors.filter((e) => !e.includes('401')))]))
+await browser.close()

@@ -1,0 +1,6 @@
+<!doctype html><html lang="zh-CN"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M4–M6 场景验收台</title>
+<style>body{margin:24px;background:#10131a;color:#f4f1e8;font:15px monospace}button,a{background:#31406f;color:#fff;border:1px solid #8fc3e6;padding:12px;margin:8px 8px 8px 0;cursor:pointer}canvas{display:block;width:min(960px,100%);image-rendering:pixelated;aspect-ratio:320/224}pre{white-space:pre-wrap;line-height:1.7}table{border-collapse:collapse;margin:20px 0}td,th{border:1px solid #4a556b;padding:12px;text-align:left}.pass{color:#a9d8d2}</style>
+<h1>M4–M6 场景验收台</h1><p>独立合成快照，不访问账户。使用正式渲染器，在三场景、晴/雨天和相机平移中采样。</p>
+<button id="run">运行三场景验收</button><button id="low">运行 30fps 降级验收</button><span id="status" role="status">就绪</span><div class="stage-wrap"><canvas id="stage"></canvas></div>
+<table><thead><tr><th>场景 / 天气</th><th>实际渲染 fps</th><th>rAF p95(ms)</th><th>长任务(ms)</th><th>纹理 MiB</th><th>背景就绪 ms</th></tr></thead><tbody id="results"></tbody></table><pre id="json"></pre><a id="download" hidden download="quality-metrics.json">保存测量 JSON</a>
+<script type="module" src="./scene-benchmark.ts"></script></html>

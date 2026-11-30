@@ -1,0 +1,975 @@
+{
+  "version": 2,
+  "scene": "BEACH",
+  "style": "A+C",
+  "styleName": "海风沙滩 · 暖沙木栈桥 + 四时海面",
+  "generatedBy": "frontend/scripts/assets/beach_scene/generate.py",
+  "unit": "vpx",
+  "seeds": {
+    "sky": 2026110621,
+    "far_sea": 2026110622,
+    "sailboat": 2026110623,
+    "sea": 2026110624,
+    "foam": 2026110625,
+    "wet": 2026110626,
+    "ground": 2026110627,
+    "pier": 2026110628,
+    "rocks": 2026110629,
+    "shells": 2026110630,
+    "props": 2026110631,
+    "gate": 2026110632,
+    "grass": 2026110633,
+    "lights": 2026110634,
+    "effects": 2026110635,
+    "gull": 2026110636
+  },
+  "size": {
+    "width": 384,
+    "height": 256
+  },
+  "grid": {
+    "cols": 24,
+    "rows": 16,
+    "cellVpx": 16,
+    "note": "24×16 格 × 16 vpx；可走区/热点/门户以服务端 WorldLayouts 为准"
+  },
+  "camera": {
+    "viewport": {
+      "width": 320,
+      "height": 224
+    },
+    "default": {
+      "x": 32,
+      "y": 16
+    },
+    "bounds": {
+      "minX": 0,
+      "minY": 0,
+      "maxX": 64,
+      "maxY": 32
+    },
+    "scales": [
+      2,
+      3,
+      4
+    ],
+    "defaultScale": 3,
+    "snap": "integer"
+  },
+  "effectsMask": "screen",
+  "phases": {
+    "bands": [
+      {
+        "phase": "DAWN",
+        "fromHour": 5.0,
+        "toHour": 7.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DAY",
+        "fromHour": 7.0,
+        "toHour": 17.0,
+        "mode": "day"
+      },
+      {
+        "phase": "DUSK",
+        "fromHour": 17.0,
+        "toHour": 20.0,
+        "mode": "dusk"
+      },
+      {
+        "phase": "NIGHT",
+        "fromHour": 20.0,
+        "toHour": 5.0,
+        "mode": "night"
+      }
+    ],
+    "modes": [
+      "day",
+      "dusk",
+      "night",
+      "rain"
+    ],
+    "note": "连续插值由 EnvironmentRuntime 做；mode 是四时视觉基线档（雨雪走 rain 档）"
+  },
+  "preview": {
+    "weatherPreview": "phosphor",
+    "timeMs": 1200,
+    "dir": "docs/assets/2026-11-06-m2-final",
+    "scale": 4,
+    "files": [
+      "beach-day.png",
+      "beach-dusk.png",
+      "beach-night.png",
+      "beach-rain.png"
+    ],
+    "note": "预览 = layers.json 合成 + 灯光 + 天气近似粒子；游戏内粒子由 sceneFx 渲染"
+  },
+  "layerOrder": [
+    {
+      "name": "SKY_GRADIENT",
+      "z": -10,
+      "note": "整屏天空/环境基底（顶部 22px 为天空，其余为兜底环境渐变，被海/沙覆盖）"
+    },
+    {
+      "name": "PARALLAX_FAR",
+      "z": -5,
+      "note": "远海（雾带/海平线/远处帆影），随相机 0.35 倍位移"
+    },
+    {
+      "name": "PARALLAX_NEAR",
+      "z": 5,
+      "note": "近处帆船 + 近岸白浪，随相机 0.7 倍位移"
+    },
+    {
+      "name": "WATER",
+      "z": 18,
+      "note": "近海水体 3 帧（地面层之上、湿沙之下）"
+    },
+    {
+      "name": "FLOOR",
+      "z": 20,
+      "note": "干沙 + 湿沙反光带；湿沙上缘按岸线曲线透明露出海水"
+    },
+    {
+      "name": "WATER_GLINT",
+      "z": 22,
+      "note": "岸线浪花/泡沫（WAVE 上下轻摆）"
+    },
+    {
+      "name": "STATIC_FURNITURE",
+      "z": 50,
+      "note": "栈桥/礁石/贝壳/漂木长椅/归途门；同层按 z 排序"
+    },
+    {
+      "name": "DYNAMIC_FURNITURE",
+      "z": 70,
+      "note": "栈桥灯等可动件（FLOAT 轻微上下）"
+    },
+    {
+      "name": "ACTOR",
+      "z": 80,
+      "note": "宠物（由渲染器绘制，本文件只占位）"
+    },
+    {
+      "name": "EFFECTS",
+      "z": 85,
+      "note": "云影 DRIFT + 海鸥 BIRD + 湿沙磷光 TWINKLE；天气粒子另由粒子层负责"
+    },
+    {
+      "name": "FOREGROUND",
+      "z": 90,
+      "note": "底部沙滩草前景遮挡"
+    },
+    {
+      "name": "LIGHTING",
+      "z": 100,
+      "note": "非图片层：环境色 + 加色灯光，见 lighting"
+    },
+    {
+      "name": "DOM_OVERLAY",
+      "z": 110,
+      "note": "Vue 覆盖层：HUD/热点/气泡"
+    }
+  ],
+  "layers": [
+    {
+      "id": "sky",
+      "layer": "SKY_GRADIENT",
+      "z": -10,
+      "src": "sky-day.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "整屏天空/环境基底（顶部 22px 天空 + 海平线余晖，四时按 sky.resolve 换图）"
+    },
+    {
+      "id": "far-sea",
+      "layer": "PARALLAX_FAR",
+      "z": -5,
+      "src": "far-sea.png",
+      "x": -48,
+      "y": 14,
+      "width": 480,
+      "height": 32,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "PARALLAX",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "只做横向视差：海平线不随相机上下漂移，避免与近海水体错位；左右各扩 48px"
+      },
+      "description": "远海：空气雾 + 海平线亮带 + 远浪细纹 + 远处小帆船剪影（左右各扩 48px 供视差）"
+    },
+    {
+      "id": "sailboat",
+      "layer": "PARALLAX_NEAR",
+      "z": 5,
+      "src": "sailboat.png",
+      "x": 188,
+      "y": 16,
+      "width": 50,
+      "height": 30,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "PARALLAX",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "帆船比海平线位移更快 -> 中景纵深；与远海 0.35 形成视差差"
+      },
+      "description": "近处帆船（主帆/前帆/尾迹）+ 近岸白浪，位于海平线带内"
+    },
+    {
+      "id": "sea",
+      "layer": "WATER",
+      "z": 18,
+      "src": "sea-1.png",
+      "x": 0,
+      "y": 42,
+      "width": 384,
+      "height": 54,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "WATER",
+        "frames": 3,
+        "periodMs": 1500,
+        "assetPattern": "sea-{n}.png",
+        "note": "长浪脊 + 高光点逐帧错位；顶部 2 行跨帧固定，避免与远海接缝闪烁"
+      },
+      "description": "近海水体 3 帧（深度渐变 + 浪脊 + 白浪高光 + 近岸浅水）"
+    },
+    {
+      "id": "ground-sand",
+      "layer": "FLOOR",
+      "z": 199,
+      "src": "ground-sand.png",
+      "x": 0,
+      "y": 112,
+      "width": 384,
+      "height": 144,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "干沙：沙粒纹理 + 沙丘波纹 + 潮线 + 淡色沙路（门 → 栈桥）"
+    },
+    {
+      "id": "wet-sand",
+      "layer": "FLOOR",
+      "z": 200,
+      "src": "wet-sand.png",
+      "x": 0,
+      "y": 86,
+      "width": 384,
+      "height": 42,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "湿沙反光带：上缘按岸线曲线透明露出海水，下缘抖动过渡到干沙"
+    },
+    {
+      "id": "shore-foam",
+      "layer": "WATER_GLINT",
+      "z": 22,
+      "src": "shore-foam.png",
+      "x": 0,
+      "y": 78,
+      "width": 384,
+      "height": 34,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "WAVE",
+        "axis": "y",
+        "amplitudePx": 1,
+        "periodMs": 3600,
+        "phase": 0.15,
+        "regions": {
+          "band-0": {
+            "x": 0,
+            "y": 78,
+            "width": 384,
+            "height": 34
+          }
+        },
+        "note": "岸线泡沫整体上下轻摆 1px；区域仅供局部幅度参考"
+      },
+      "description": "岸线浪花（主泡沫线 + 第二道浪 + 湿沙残沫）"
+    },
+    {
+      "id": "pier",
+      "layer": "STATIC_FURNITURE",
+      "z": 500,
+      "src": "pier.png",
+      "x": 296,
+      "y": 16,
+      "width": 52,
+      "height": 152,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "右侧木栈桥（障碍 19..20 × 6..9；视觉 x≈304..336，y≈22..160，伸进海里）"
+    },
+    {
+      "id": "rocks",
+      "layer": "STATIC_FURNITURE",
+      "z": 501,
+      "src": "rocks.png",
+      "x": 0,
+      "y": 180,
+      "width": 58,
+      "height": 68,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "左下礁石群 + 潮池 + 海草（障碍 0..2 × 12..14）"
+    },
+    {
+      "id": "gate-garden",
+      "layer": "STATIC_FURNITURE",
+      "z": 502,
+      "src": "gate-garden.png",
+      "x": -6,
+      "y": 136,
+      "width": 54,
+      "height": 64,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "左侧归途木门 → GARDEN（门户 0,10）；门洞内是通向花园的土路 + 小灯 + 贝壳风铃"
+    },
+    {
+      "id": "shell-bank",
+      "layer": "STATIC_FURNITURE",
+      "z": 503,
+      "src": "shells.png",
+      "x": 108,
+      "y": 120,
+      "width": 224,
+      "height": 96,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "贝壳滩（COLLECT_SHELL 15,10 附近）：扇贝/海螺/碎壳/小螃蟹"
+    },
+    {
+      "id": "starfish",
+      "layer": "STATIC_FURNITURE",
+      "z": 504,
+      "src": "starfish.png",
+      "x": 210,
+      "y": 136,
+      "width": 28,
+      "height": 24,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "珊瑚色海星（贝壳滩显眼处）"
+    },
+    {
+      "id": "crab",
+      "layer": "STATIC_FURNITURE",
+      "z": 505,
+      "src": "crab.png",
+      "x": 252,
+      "y": 146,
+      "width": 28,
+      "height": 22,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "小螃蟹（贝壳滩边缘）"
+    },
+    {
+      "id": "driftwood-bench",
+      "layer": "STATIC_FURNITURE",
+      "z": 506,
+      "src": "driftwood-bench.png",
+      "x": 114,
+      "y": 192,
+      "width": 68,
+      "height": 36,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": null,
+      "description": "漂木长椅（REST 海边歇脚处 9,12；视觉 x≈120..170，y≈200..220）"
+    },
+    {
+      "id": "pier-lamp",
+      "layer": "DYNAMIC_FURNITURE",
+      "z": 700,
+      "src": "pier-lamp.png",
+      "x": 324,
+      "y": 114,
+      "width": 26,
+      "height": 54,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "FLOAT",
+        "axis": "y",
+        "amplitudePx": 1,
+        "periodMs": 2900,
+        "phase": 0.2,
+        "note": "灯头轻微呼吸浮动；暖光由 lighting.lights 的栈桥灯加色"
+      },
+      "description": "栈桥灯（木灯柱 + 方灯罩；白天不亮，夜里暖黄）"
+    },
+    {
+      "id": "cloud-shadow",
+      "layer": "EFFECTS",
+      "z": 84,
+      "src": "cloud-shadow.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "DRIFT",
+        "axis": "x",
+        "speedPxPerSec": 5,
+        "spanPx": 470,
+        "note": "云影横移循环；spanPx 处回卷"
+      },
+      "description": "云影（半透明暗斑），晴/多云时缓慢横移"
+    },
+    {
+      "id": "gulls",
+      "layer": "EFFECTS",
+      "z": 86,
+      "src": "gull-1.png",
+      "x": 40,
+      "y": 24,
+      "width": 15,
+      "height": 10,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "BIRD",
+        "bounds": {
+          "x": 36,
+          "y": 20,
+          "width": 310,
+          "height": 68
+        },
+        "periodMs": 26000,
+        "count": 2,
+        "seed": 11,
+        "assetPattern": "gull-{n}.png",
+        "note": "2 只海鸥低空盘旋（翅膀上举/下压两帧），路径确定性（core/animations.birdPath）"
+      },
+      "description": "海鸥 ×2（BIRD 层，两帧翅膀姿态）"
+    },
+    {
+      "id": "phosphor",
+      "layer": "EFFECTS",
+      "z": 87,
+      "src": "phosphor.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "opacityByMode": {
+        "day": 0.0,
+        "dusk": 0.25,
+        "night": 1.0,
+        "rain": 0.15
+      },
+      "animation": {
+        "type": "TWINKLE",
+        "periodMs": 2600,
+        "amplitude": 0.28,
+        "phase": 0.0,
+        "note": "湿沙磷光呼吸闪烁；夜晚最亮"
+      },
+      "description": "湿沙磷光（薄荷色微光点，夜间/雨天可见）"
+    },
+    {
+      "id": "beach-grass",
+      "layer": "FOREGROUND",
+      "z": 90,
+      "src": "beach-grass.png",
+      "x": 0,
+      "y": 0,
+      "width": 384,
+      "height": 256,
+      "anchor": "top-left",
+      "blend": "normal",
+      "opacity": 1.0,
+      "animation": {
+        "type": "SWAY",
+        "axis": "x",
+        "amplitudePx": 1,
+        "periodMs": 5200,
+        "phase": 0.1,
+        "note": "底部沙滩草整体轻摆 1px"
+      },
+      "description": "前景沙滩草（底部草带 + 零星沙草，只压画面下缘）"
+    }
+  ],
+  "sky": {
+    "assets": {
+      "day": {
+        "src": "sky-day.png",
+        "phase": [
+          "DAWN",
+          "DAY"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "晴日天空：暖白 → 薄荷青渐变 + 太阳 + 淡云 + 海平线余晖"
+      },
+      "dusk": {
+        "src": "sky-dusk.png",
+        "phase": [
+          "DUSK"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "黄昏天空：紫橙晚霞 + 半沉落日 + 珊瑚色云"
+      },
+      "night": {
+        "src": "sky-night.png",
+        "phase": [
+          "NIGHT"
+        ],
+        "weather": [
+          "CLEAR",
+          "CLOUDY",
+          "WIND",
+          "FOG"
+        ],
+        "description": "夜晚天空：深蓝夜空 + 月亮 + 星点 + 薄云"
+      },
+      "rain": {
+        "src": "sky-rain.png",
+        "phase": [
+          "DAWN",
+          "DAY",
+          "DUSK",
+          "NIGHT"
+        ],
+        "weather": [
+          "RAIN",
+          "SNOW",
+          "METEOR"
+        ],
+        "description": "阴雨天空：低灰云层 + 雨幕；METEOR 由 EFFECTS 流星粒子叠加"
+      }
+    },
+    "resolve": [
+      {
+        "id": "rain",
+        "when": {
+          "weather": [
+            "RAIN",
+            "SNOW",
+            "METEOR"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY",
+            "DUSK",
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-rain.png",
+        "priority": 100,
+        "note": "雨雪共用阴雨天空"
+      },
+      {
+        "id": "night",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "NIGHT"
+          ]
+        },
+        "asset": "sky-night.png",
+        "priority": 60
+      },
+      {
+        "id": "dusk",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DUSK"
+          ]
+        },
+        "asset": "sky-dusk.png",
+        "priority": 40
+      },
+      {
+        "id": "day",
+        "when": {
+          "weather": [
+            "CLEAR",
+            "CLOUDY",
+            "WIND",
+            "FOG"
+          ],
+          "phases": [
+            "DAWN",
+            "DAY"
+          ]
+        },
+        "asset": "sky-day.png",
+        "priority": 10,
+        "note": "默认兜底；DAWN 复用 day 图由 ambient 暖化"
+      }
+    ],
+    "fallback": "sky-night.png",
+    "byMode": {
+      "day": "sky-day.png",
+      "dusk": "sky-dusk.png",
+      "night": "sky-night.png",
+      "rain": "sky-rain.png"
+    },
+    "note": "sky 是整屏环境基底；顶部 22px 为可见天空，其下被远海/近海/沙覆盖"
+  },
+  "parallax": {
+    "reference": "camera",
+    "layers": [
+      {
+        "id": "far-sea",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "只横向视差；海平线不随相机上下漂移"
+      },
+      {
+        "id": "sailboat",
+        "factorX": 1.0,
+        "factorY": 1.0,
+        "note": "中景帆船位移更快，与远海拉开纵深"
+      }
+    ],
+    "stillFactor": 0,
+    "note": "prefers-reduced-motion 时 stillFactor=0（不位移）"
+  },
+  "water": {
+    "frames": 3,
+    "periodMs": 1500,
+    "glint": {
+      "periodMs": 2600,
+      "amplitude": 0.25,
+      "phase": 0.2
+    },
+    "shore": {
+      "x": 0,
+      "y": 78,
+      "width": 384,
+      "height": 34
+    },
+    "note": "M2 只做视觉水波/反光；海水交互 M3"
+  },
+  "lighting": {
+    "model": "additive",
+    "composite": "ambient 先整屏罩色(over)，灯光用加色(add)叠在 LIGHTING 层",
+    "previewTimeMs": 1200,
+    "ambient": {
+      "day": {
+        "color": "#ffe3b8",
+        "alpha": 0.05,
+        "note": "海边晴日暖光（压低高光过曝）"
+      },
+      "dusk": {
+        "color": "#ff9a66",
+        "alpha": 0.15,
+        "note": "黄昏橙金罩色"
+      },
+      "night": {
+        "color": "#14203a",
+        "alpha": 0.44,
+        "note": "夜蓝罩色，靠月光/栈桥灯提亮"
+      },
+      "rain": {
+        "color": "#7d97ab",
+        "alpha": 0.25,
+        "note": "雨天冷灰，降低饱和"
+      }
+    },
+    "vignette": {
+      "day": {
+        "color": "#2a211b",
+        "alpha": 0.07
+      },
+      "dusk": {
+        "color": "#2a1c26",
+        "alpha": 0.14
+      },
+      "night": {
+        "color": "#0b1220",
+        "alpha": 0.3
+      },
+      "rain": {
+        "color": "#1d2a33",
+        "alpha": 0.2
+      }
+    },
+    "lights": [
+      {
+        "id": "pier-lamp",
+        "kind": "POINT",
+        "x": 336,
+        "y": 127,
+        "radius": 96,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#ffd27a",
+          "rain": "#ffd27a"
+        },
+        "intensity": {
+          "day": 0.04,
+          "dusk": 0.58,
+          "night": 1.0,
+          "rain": 0.82
+        },
+        "flicker": {
+          "type": "breath",
+          "periodMs": 3000,
+          "amplitude": 0.06,
+          "phase": 0.0
+        },
+        "note": "栈桥灯：17:00 后开灯，夜/雨最亮（与 pier-lamp.png 灯头位置对齐）"
+      },
+      {
+        "id": "gate-lantern",
+        "kind": "POINT",
+        "x": 18,
+        "y": 156,
+        "radius": 52,
+        "color": {
+          "day": "#f2c14e",
+          "dusk": "#f2c14e",
+          "night": "#ffd27a",
+          "rain": "#ffd27a"
+        },
+        "intensity": {
+          "day": 0.02,
+          "dusk": 0.34,
+          "night": 0.62,
+          "rain": 0.42
+        },
+        "flicker": {
+          "type": "twinkle",
+          "periodMs": 2400,
+          "amplitude": 0.06,
+          "phase": 0.35
+        },
+        "note": "归途门楣小灯，给左侧门户一点暖光锚点"
+      },
+      {
+        "id": "moonbath",
+        "kind": "AREA",
+        "x": 0,
+        "y": 0,
+        "width": 384,
+        "height": 110,
+        "radius": 230,
+        "color": {
+          "day": "#9fb4d8",
+          "dusk": "#9fb4d8",
+          "night": "#9fb4d8",
+          "rain": "#9fb4d8"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.02,
+          "night": 0.14,
+          "rain": 0.0
+        },
+        "flicker": null,
+        "note": "夜间海面月光提亮，避免上半屏死黑"
+      },
+      {
+        "id": "sun-glint",
+        "kind": "AREA",
+        "x": 48,
+        "y": 46,
+        "width": 110,
+        "height": 50,
+        "radius": 140,
+        "color": {
+          "day": "#ffe6a3",
+          "dusk": "#ffe6a3",
+          "night": "#ffe6a3",
+          "rain": "#ffe6a3"
+        },
+        "intensity": {
+          "day": 0.13,
+          "dusk": 0.0,
+          "night": 0.0,
+          "rain": 0.0
+        },
+        "flicker": null,
+        "note": "晴日太阳在近海的暖色反光"
+      },
+      {
+        "id": "sunset-glint",
+        "kind": "AREA",
+        "x": 196,
+        "y": 44,
+        "width": 132,
+        "height": 52,
+        "radius": 150,
+        "color": {
+          "day": "#ff9a66",
+          "dusk": "#ff9a66",
+          "night": "#ff9a66",
+          "rain": "#ff9a66"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.3,
+          "night": 0.0,
+          "rain": 0.0
+        },
+        "flicker": null,
+        "note": "黄昏落日的人字夕照带（与 sky-dusk 的落日位置对齐）"
+      },
+      {
+        "id": "moon-path",
+        "kind": "AREA",
+        "x": 158,
+        "y": 44,
+        "width": 72,
+        "height": 52,
+        "radius": 130,
+        "color": {
+          "day": "#9fb4d8",
+          "dusk": "#9fb4d8",
+          "night": "#9fb4d8",
+          "rain": "#9fb4d8"
+        },
+        "intensity": {
+          "day": 0.0,
+          "dusk": 0.0,
+          "night": 0.26,
+          "rain": 0.04
+        },
+        "flicker": {
+          "type": "twinkle",
+          "periodMs": 3600,
+          "amplitude": 0.1,
+          "phase": 0.1
+        },
+        "note": "夜间月光海面反射带（与 sky-night 的月亮 x=192 对齐）"
+      }
+    ],
+    "contactShadow": {
+      "color": "#1a120e",
+      "alpha": 0.24,
+      "heightRatio": 0.2,
+      "widthScale": 1.0,
+      "offsetY": -2,
+      "note": "户外道具落影；栈桥/礁石/长椅的影子已烘焙进各自 PNG"
+    }
+  },
+  "logic": {
+    "entry": {
+      "x": 1,
+      "y": 10
+    },
+    "portals": [
+      {
+        "scene": "GARDEN",
+        "x": 0,
+        "y": 10,
+        "gate": "gate-garden",
+        "label": "回花园",
+        "note": "左侧归途木门；与 WorldLayouts BEACH portal GARDEN(0,10) 对齐（视觉 x≈0..40, y≈140..192）"
+      }
+    ],
+    "hotspots": [
+      {
+        "type": "WATCH_WAVES",
+        "name": "看浪处",
+        "x": 10,
+        "y": 6
+      },
+      {
+        "type": "COLLECT_SHELL",
+        "name": "贝壳滩",
+        "x": 15,
+        "y": 10
+      },
+      {
+        "type": "REST",
+        "name": "海边歇脚处",
+        "x": 9,
+        "y": 12
+      }
+    ],
+    "obstacles": [
+      {
+        "kind": "sea",
+        "x": 0,
+        "y": 0,
+        "width": 24,
+        "height": 6
+      },
+      {
+        "kind": "pier",
+        "x": 19,
+        "y": 6,
+        "width": 2,
+        "height": 4
+      },
+      {
+        "kind": "rocks",
+        "x": 0,
+        "y": 12,
+        "width": 3,
+        "height": 3
+      }
+    ],
+    "note": "逻辑格由服务端 WorldLayouts 权威；本段只做视觉提示与 e2e 锚点（坐标 = 逻辑格左上）"
+  }
+}

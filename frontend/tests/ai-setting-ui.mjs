@@ -1,0 +1,42 @@
+import { chromium } from 'playwright'
+const BASE = process.env.PIXROOM_BASE ?? 'http://localhost:5176'
+const errors = []
+const browser = await chromium.launch()
+const ctx = await browser.newContext({ viewport: { width: 1440, height: 1100 } })
+const page = await ctx.newPage()
+page.on('console', (m) => { if (m.type() === 'error') errors.push(m.text().slice(0, 200)) })
+page.on('pageerror', (e) => errors.push('pageerror: ' + String(e).slice(0, 200)))
+const ok = (n, c, d = '') => { console.log((c ? 'PASS ' : 'FAIL ') + n + (c ? '' : ' ' + d)); if (!c) process.exitCode = 1 }
+
+await ctx.request.post(BASE + '/api/auth/login', { data: { username: 'demo', password: 'pixroom123' } })
+await page.goto(BASE + '/pet', { waitUntil: 'networkidle' })
+await page.getByRole('button', { name: '模型设置' }).click()
+const dialog = page.getByRole('dialog').filter({ hasText: 'AI 接入设置' })
+await dialog.getByText('AI 接入设置').waitFor()
+await dialog.locator('select').first().selectOption('CUSTOM')
+await dialog.getByPlaceholder('https://open.bigmodel.cn/api/paas').fill('https://example.com')
+await dialog.getByPlaceholder('/v4/chat/completions').fill('/v1/chat/completions')
+await dialog.getByPlaceholder('glm-4.7-flash').fill('test-model')
+await dialog.locator('input[placeholder="粘贴你的 API Key"]').fill('sk-test-12345678')
+await dialog.getByRole('button', { name: '保存配置' }).click()
+await dialog.getByText('正在使用我的模型').waitFor({ timeout: 15000 })
+const text = await dialog.innerText()
+ok('key masked', text.includes('****5678') && !text.includes('sk-test-12345678'), text.slice(0, 200))
+const status = await (await ctx.request.get(BASE + '/api/ai/status')).json()
+ok('status USER', status.data.source === 'USER', JSON.stringify(status.data))
+await page.screenshot({ path: 'screenshots/61-ai-setting.png', fullPage: true })
+await dialog.getByRole('button', { name: '清除我的 Key' }).click()
+await page.waitForTimeout(800)
+const cleared = await (await ctx.request.get(BASE + '/api/ai/status')).json()
+ok('cleared', cleared.data.source !== 'USER', JSON.stringify(cleared.data))
+await page.keyboard.press('Escape')
+
+// 房间聊天抽屉里的模型设置入口
+await page.goto(BASE + '/room', { waitUntil: 'networkidle' })
+await page.getByRole('button', { name: '聊天' }).click()
+const chat = page.getByRole('dialog').filter({ hasText: '和小鲸说说话' })
+await chat.locator('.chat__input').waitFor()
+ok('chat model button', await chat.getByRole('button', { name: '模型设置' }).count() > 0)
+console.log('CHAT STATUS', (await chat.locator('.chat__status').innerText()).replace(/\n/g, ' | '))
+console.log('ERRORS', JSON.stringify([...new Set(errors)]))
+await browser.close()
