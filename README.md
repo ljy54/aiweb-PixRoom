@@ -4,13 +4,16 @@
 
 PixRoom 是一个 Vue 3 + Spring Boot 3 + MySQL 8 的像素房间创作社区：布置 24×16 侧视像素房间、和原创像素鲸「小鲸」互动、在工坊画 16×16 组件、用相机拍下房间瞬间，并发布到社区被使用 / 复刻。
 
-![PixRoom 像素小屋封面](frontend/public/images/og-cover.png)
+[打开 GitHub Pages 展示页](https://ljy54.github.io/aiweb-PixRoom/) · 可切换小屋、花园、海边，以及小鲸的两种形态。
 
-## 界面预览
+![当前 PixRoom 首页，人形小鲸在夜晚的小屋里](docs/assets/showcase/pixroom-home.png)
 
-| 小屋布置与宠物互动 | 社区作品与家具模板 |
-| --- | --- |
-| ![像素小屋中的家具、宠物和天气设置](docs/assets/web-motion/05-room-nav-indicator-1440.png) | ![社区探索页中的家具模板和房间作品](docs/assets/web-motion/13-explore-card-1440.png) |
+<details>
+<summary>查看当前鲸形小鲸与对话演示</summary>
+
+![当前 PixRoom 首页的鲸形小鲸与对话演示](docs/assets/showcase/pixroom-demo.png)
+
+</details>
 
 ## 已实现功能
 
